@@ -1,0 +1,445 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Length 6473 >>
+stream
+BT
+0.32 0.42 0.35 rg
+/F2 8.5 Tf
+1 0 0 1 48.0 745.0 Tm
+(IEEE TRANSACTIONS ON GEOSCIENCE AND REMOTE SENSING, VOL. 64, 2026 \(5600916\)) Tj
+0.09 0.23 0.15 rg
+/F2 15.0 Tf
+1 0 0 1 48.0 727.0 Tm
+(TinyForestCD: A Lightweight Approach for Enhanced Detection of) Tj
+0.09 0.23 0.15 rg
+/F2 15.0 Tf
+1 0 0 1 48.0 708.0 Tm
+(Forest Changes in Sentinel-2 Imagery) Tj
+0.28 0.36 0.30 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 687.0 Tm
+(Changlong Lei, Enping Yan, Kaiqi Li, Dengkui Mo, and Jiawei Jiang | DOI: 10.1109/TGRS.2025.3647674) Tj
+0.09 0.23 0.15 rg
+/F2 11.5 Tf
+1 0 0 1 48.0 663.0 Tm
+(Abstract) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 647.0 Tm
+(Detecting forest changes through remote sensing imagery is essential for effectively) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 634.0 Tm
+(managing and monitoring forest resources. Algorithms for forest change detection leveraging) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 621.0 Tm
+(deep learning have shown remarkable performance across diverse scenarios; however, they face) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 608.0 Tm
+(challenges such as imbalanced forest change samples \(0.62% positive pixel area\) and high) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 595.0 Tm
+(false detection rates. To address these issues, this article proposes a Global Grouped) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 582.0 Tm
+(Coordinate Attention \(GGCA\) mechanism, which improves detection accuracy by emphasizing key) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 569.0 Tm
+(features while suppressing irrelevant changes during feature reconstruction. Based on this,) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 556.0 Tm
+(a lightweight forest change detection model, TinyForestCD \(0.29M params, 1.54G FLOPs\), is) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 543.0 Tm
+(designed on a Siamese EfficientNet-b4 + MAMB U-Net architecture. Furthermore, a hybrid loss) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 530.0 Tm
+(function integrating CE loss and Dice loss is employed alongside an Online Hard Example) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 517.0 Tm
+(Mining \(OHEM, threshold 0.7\) strategy to accurately extract key features from highly) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 504.0 Tm
+(imbalanced forest change data. Experiments demonstrate 80.65% F1-score and 67.57% IoU on the) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 491.0 Tm
+(test set, 81.06% F1 / 68.25% IoU across six Hunan Province deployment plots, and strong) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 478.0 Tm
+(cross-provincial generalization in Shaoguan.) Tj
+0.09 0.23 0.15 rg
+/F2 11.5 Tf
+1 0 0 1 48.0 455.0 Tm
+(I. Introduction & FAO Forest Definition) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 439.0 Tm
+(Following the FAO definition, a forest is land spanning more than 0.5 hectares with tree) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 426.0 Tm
+(canopy cover over 10%. In this study, forest pixels are Sentinel-2 10 m pixels within the) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 413.0 Tm
+(FAO-defined range, and deforestation is conversion to non-forest categories across) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 400.0 Tm
+(bitemporal periods \(2020-2022\). Traditional visual interpretation, algebraic differencing) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 387.0 Tm
+(\(CVA, NDVI\), and PCA methods suffer from atmospheric, seasonal, solar-angle, and background-) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 374.0 Tm
+(noise sensitivity. Meanwhile, heavy Transformer change detectors \(e.g., ChangeFormer: 41.11M) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 361.0 Tm
+(params, 202.62G FLOPs; AMTNet: 24.67M params\) impose excessive compute overhead for regional) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 348.0 Tm
+(deployment.) Tj
+0.09 0.23 0.15 rg
+/F2 11.5 Tf
+1 0 0 1 48.0 325.0 Tm
+(II. Materials, Sentinel-2 Bands & Dataset) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 309.0 Tm
+(1\) Satellite Data: Sentinel-2 Level-2A \(10 m resolution, 5-day revisit, 290 km swath\) via) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 296.0 Tm
+(Google Earth Engine. Three primary 10 m bands are used: Band 8 \(NIR, 833 nm\) for) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 283.0 Tm
+(vegetation/non-vegetation separation, Band 4 \(Red, 665 nm\) for chlorophyll absorption, and) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 270.0 Tm
+(Band 3 \(Green, 560 nm\) for visible vegetation reflectance. Cloud cover is controlled below) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 257.0 Tm
+(10% using median seasonal composites \(Sept-Nov 2020 and Sept-Nov 2022\).) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 240.0 Tm
+(2\) Dataset Construction: 7,623 manually interpreted change vectors were rasterized to 10 m) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 227.0 Tm
+(and synchronously cropped to 256x256 pixel image pairs \(0.25 overlap\). Pairs with zero) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 214.0 Tm
+(change were excluded, yielding 3,221 image pairs \(2,576 train / 322 val / 323 test\)) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 201.0 Tm
+(evaluated with 10-fold CV. Positive sample area is only 0.62% overall \(0.56% on test\),) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 188.0 Tm
+(representing severe real-world class imbalance.) Tj
+0.09 0.23 0.15 rg
+/F2 11.5 Tf
+1 0 0 1 48.0 165.0 Tm
+(III. TinyForestCD Architecture & Key Equations) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 149.0 Tm
+(1\) Siamese Encoder: Shared-weight first three blocks of pretrained EfficientNet-b4 extract) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 136.0 Tm
+(multi-scale pretime \(M_k\) and posttime \(N_k\) features.) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 119.0 Tm
+(2\) MAMB & Mixing Block: Interleaves channels Z_k^c \(M_k for even c, N_k for odd c\), applies) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 106.0 Tm
+(grouped convolution \(groups = C_k\) + InstanceNorm2d + PReLU for simultaneous spatial-) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 93.0 Tm
+(temporal mixing, and generates pixel-wise skip masks Y_k via PW-MLP \(1x1 Conv + PReLU\).) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 80.0 Tm
+(Upsampled decoder features U'_k are re-weighted via Hadamard product U_k =) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 67.0 Tm
+(PReLU\(IN2d\(Conv\(U'_k * Y_k\)\)\) with depthwise separable convolutions.) Tj
+0.42 0.48 0.43 rg
+/F1 8 Tf
+1 0 0 1 48 32 Tm
+(TinyForestCD - IEEE TGRS 2026 | Bundled Reference Summary for ForestLens | Page 1 of 2) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 6034 >>
+stream
+BT
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 745.0 Tm
+(3\) Global Grouped Coordinate Attention \(GGCA\): Splits U' \(C x H x W\) into G = 4 channel) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 732.0 Tm
+(groups \(G x C/G x H x W\), applies 1D global AvgPool and MaxPool along both height \(H x 1\)) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 719.0 Tm
+(and width \(1 x W\), passes each through a shared 1x1 Conv-BN-ReLU-1x1 Conv block, sums) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 706.0 Tm
+(Avg+Max branches with Sigmoid to compute directional attention maps A_h and A_w, and outputs) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 693.0 Tm
+(U'' = U' * A_h * A_w.) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 676.0 Tm
+(4\) Hybrid Imbalanced Loss \(Dice + CE_OHEM\): L = L_Dice + L_CE_OHEM, where OHEM \(filtering) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 663.0 Tm
+(threshold 0.7\) focuses gradient updates on hard boundary/minority pixels.) Tj
+0.09 0.23 0.15 rg
+/F2 11.5 Tf
+1 0 0 1 48.0 640.0 Tm
+(IV. Benchmark Comparison \(Table III\) & Ablation Studies \(Tables IV-VI\)) Tj
+0.12 0.20 0.16 rg
+/F3 8.0 Tf
+1 0 0 1 48.0 624.0 Tm
+(Table III - Comparison Results on Forest Change Test Set:) Tj
+0.12 0.20 0.16 rg
+/F3 8.0 Tf
+1 0 0 1 48.0 612.5 Tm
+(  FC-EF           | 1.35M params |  3.57G FLOPs | Pre 70.27% | Rc 67.42% | F1 68.82% | IoU) Tj
+0.12 0.20 0.16 rg
+/F3 8.0 Tf
+1 0 0 1 48.0 601.0 Tm
+(52.46%) Tj
+0.12 0.20 0.16 rg
+/F3 8.0 Tf
+1 0 0 1 48.0 589.5 Tm
+(  FC-Siam-conc    | 1.55M params |  5.32G FLOPs | Pre 67.72% | Rc 71.25% | F1 69.44% | IoU) Tj
+0.12 0.20 0.16 rg
+/F3 8.0 Tf
+1 0 0 1 48.0 578.0 Tm
+(53.19%) Tj
+0.12 0.20 0.16 rg
+/F3 8.0 Tf
+1 0 0 1 48.0 566.5 Tm
+(  FC-Siam-diff    | 1.35M params |  4.72G FLOPs | Pre 68.83% | Rc 66.71% | F1 66.75% | IoU) Tj
+0.12 0.20 0.16 rg
+/F3 8.0 Tf
+1 0 0 1 48.0 555.0 Tm
+(51.23%) Tj
+0.12 0.20 0.16 rg
+/F3 8.0 Tf
+1 0 0 1 48.0 543.5 Tm
+(  IFNet           | 50.71M       | 82.26G       | Pre 76.30% | Rc 74.19% | F1 75.23% | IoU) Tj
+0.12 0.20 0.16 rg
+/F3 8.0 Tf
+1 0 0 1 48.0 532.0 Tm
+(60.29%) Tj
+0.12 0.20 0.16 rg
+/F3 8.0 Tf
+1 0 0 1 48.0 520.5 Tm
+(  SNUNet          | 12.04M       | 54.82G       | Pre 72.10% | Rc 87.40% | F1 79.02% | IoU) Tj
+0.12 0.20 0.16 rg
+/F3 8.0 Tf
+1 0 0 1 48.0 509.0 Tm
+(65.31%) Tj
+0.12 0.20 0.16 rg
+/F3 8.0 Tf
+1 0 0 1 48.0 497.5 Tm
+(  BIT             | 11.94M       |  8.73G       | Pre 73.84% | Rc 73.51% | F1 73.67% | IoU) Tj
+0.12 0.20 0.16 rg
+/F3 8.0 Tf
+1 0 0 1 48.0 486.0 Tm
+(58.32%) Tj
+0.12 0.20 0.16 rg
+/F3 8.0 Tf
+1 0 0 1 48.0 474.5 Tm
+(  ChangeFormer    | 41.11M       | 202.62G      | Pre 76.72% | Rc 75.19% | F1 75.94% | IoU) Tj
+0.12 0.20 0.16 rg
+/F3 8.0 Tf
+1 0 0 1 48.0 463.0 Tm
+(61.22%) Tj
+0.12 0.20 0.16 rg
+/F3 8.0 Tf
+1 0 0 1 48.0 451.5 Tm
+(  AMTNet          | 24.67M       | 21.56G       | Pre 73.82% | Rc 74.09% | F1 73.96% | IoU) Tj
+0.12 0.20 0.16 rg
+/F3 8.0 Tf
+1 0 0 1 48.0 440.0 Tm
+(58.67%) Tj
+0.12 0.20 0.16 rg
+/F3 8.0 Tf
+1 0 0 1 48.0 428.5 Tm
+(  TinyCD          |  0.28M       |  1.54G       | Pre 80.50% | Rc 78.96% | F1 79.72% | IoU) Tj
+0.12 0.20 0.16 rg
+/F3 8.0 Tf
+1 0 0 1 48.0 417.0 Tm
+(66.28%) Tj
+0.12 0.20 0.16 rg
+/F3 8.0 Tf
+1 0 0 1 48.0 405.5 Tm
+(  HANet           |  3.03M       | 17.62G       | Pre 74.21% | Rc 77.78% | F1 75.96% | IoU) Tj
+0.12 0.20 0.16 rg
+/F3 8.0 Tf
+1 0 0 1 48.0 394.0 Tm
+(61.23%) Tj
+0.12 0.20 0.16 rg
+/F3 8.0 Tf
+1 0 0 1 48.0 382.5 Tm
+(  TinyForestCD    |  0.29M       |  1.54G       | Pre 82.03% | Rc 79.31% | F1 80.65% | IoU) Tj
+0.12 0.20 0.16 rg
+/F3 8.0 Tf
+1 0 0 1 48.0 371.0 Tm
+(67.57%) Tj
+0.12 0.20 0.16 rg
+/F3 8.0 Tf
+1 0 0 1 48.0 353.5 Tm
+(Table IV - Ablation Study:) Tj
+0.12 0.20 0.16 rg
+/F3 8.0 Tf
+1 0 0 1 48.0 342.0 Tm
+(  Base \(TinyCD\): F1 79.72%, IoU 66.28% | Base+Hybrid Loss: F1 79.91%, IoU 66.55%) Tj
+0.12 0.20 0.16 rg
+/F3 8.0 Tf
+1 0 0 1 48.0 330.5 Tm
+(  Base+GGCA: F1 80.48%, IoU 67.33%     | TinyForestCD \(Both\): F1 80.65%, IoU 67.57%) Tj
+0.12 0.20 0.16 rg
+/F3 8.0 Tf
+1 0 0 1 48.0 313.0 Tm
+(Table V - GGCA Groups G \(Study Area / Shaoguan\): G=2 \(79.73% / 80.47% F1\), G=4 \(80.48% / 81.14%) Tj
+0.12 0.20 0.16 rg
+/F3 8.0 Tf
+1 0 0 1 48.0 301.5 Tm
+(F1 - optimal\), G=8 \(80.18% / 80.71%\), G=16 \(79.93% / 80.42%\).) Tj
+0.12 0.20 0.16 rg
+/F3 8.0 Tf
+1 0 0 1 48.0 290.0 Tm
+(Table VI - Attention Comparison: Base \(66.28% IoU\) < scSE \(66.43%\) < CCA \(66.72%\) < CA \(66.76%\)) Tj
+0.12 0.20 0.16 rg
+/F3 8.0 Tf
+1 0 0 1 48.0 278.5 Tm
+(< GGCA \(67.57% IoU\).) Tj
+0.09 0.23 0.15 rg
+/F2 11.5 Tf
+1 0 0 1 48.0 261.0 Tm
+(V. Deployment, Limitations & ForestLens Integration) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 245.0 Tm
+(Across 6 Hunan Province validation plots \(1,024 km2 each\), TinyForestCD averaged 82.00%) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 232.0 Tm
+(precision, 80.31% recall, 81.06% F1, and 68.25% IoU at ~70 FPS. In cross-provincial) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 219.0 Tm
+(deployment over Shaoguan City \(subtropical broadleaf transition\), it achieved 78.18% F1 and) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 206.0 Tm
+(64.17% IoU at 68.72 FPS. 5,000-iteration bootstrap resampling confirmed a statistically) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 193.0 Tm
+(significant +1.30% IoU gain over TinyCD \(95% CI [0.25%, 2.53%]\).) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 176.0 Tm
+(Key limitations noted by the authors: 10 m Sentinel-2 spatial averaging on narrow/fragmented) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 163.0 Tm
+(patches; binary change loss does not classify disturbance drivers \(logging vs fire vs) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 150.0 Tm
+(landslides\); and early-training OHEM sensitivity. ForestLens pairs these principles with) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 137.0 Tm
+(Northeast India AOIs, SWIR bands \(B11/B12\), Cloud Score+ invalid masking, driver spatial) Tj
+0.14 0.18 0.15 rg
+/F1 9.5 Tf
+1 0 0 1 48.0 124.0 Tm
+(overlays, and human field-verification workflows.) Tj
+0.42 0.48 0.43 rg
+/F1 8 Tf
+1 0 0 1 48 32 Tm
+(TinyForestCD - IEEE TGRS 2026 | Bundled Reference Summary for ForestLens | Page 2 of 2) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000266 00000 n 
+0000000334 00000 n 
+0000006859 00000 n 
+0000007005 00000 n 
+0000013091 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+13237
+%%EOF
