@@ -1,0 +1,201 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Length 5961 >>
+stream
+0.090 0.230 0.150 rg
+48.0 662.0 516.0 92.0 re f
+BT 0.720 0.850 0.760 rg /F2 8.5 Tf 1 0 0 1 66.0 736.0 Tm (FORESTLENS  |  NORTHEAST INDIA CANOPY INTELLIGENCE) Tj ET
+BT 1.000 1.000 1.000 rg /F2 20.0 Tf 1 0 0 1 66.0 712.0 Tm (Project Guide & Feature Overview) Tj ET
+BT 0.880 0.940 0.900 rg /F1 10.0 Tf 1 0 0 1 66.0 692.0 Tm (A simple, plain-English guide to what ForestLens does and every feature built into the app.) Tj ET
+BT 0.750 0.860 0.790 rg /F1 8.5 Tf 1 0 0 1 66.0 675.0 Tm (Stack: React + TypeScript + Tailwind CSS + Recharts  |  Data: Sentinel-2 L2A & Reference Models) Tj ET
+0.930 0.950 0.920 rg
+0.850 0.880 0.830 RG 0.50 w
+48.0 622.0 516.0 22.0 re B
+BT 0.090 0.230 0.150 rg /F2 11.5 Tf 1 0 0 1 58.0 629.0 Tm (1.  What ForestLens Does \(In Simple Words\)) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.8 Tf 1 0 0 1 48.0 604.0 Tm (ForestLens is a web dashboard designed to monitor forests in Northeast India using) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.8 Tf 1 0 0 1 48.0 590.2 Tm (satellite images from two different time periods \(Before and After\). Instead of a human) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.8 Tf 1 0 0 1 48.0 576.4 Tm (manually checking thousands of satellite photos by eye, ForestLens uses AI models to) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.8 Tf 1 0 0 1 48.0 562.6 Tm (spot where trees were present earlier and where tree cover appears to have disappeared) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.8 Tf 1 0 0 1 48.0 548.8 Tm (or grown back.) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.8 Tf 1 0 0 1 48.0 531.0 Tm (Right now, this frontend is a complete, interactive prototype built with React and) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.8 Tf 1 0 0 1 48.0 517.2 Tm (TypeScript. All satellite measurements, AI model accuracy scores, risk predictions, and) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.8 Tf 1 0 0 1 48.0 503.4 Tm (regional numbers are pre-loaded \(hardcoded\) inside the app so you can explore the full) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.8 Tf 1 0 0 1 48.0 489.6 Tm (workflow smoothly without needing a live backend server.) Tj ET
+0.980 0.960 0.910 rg
+0.880 0.800 0.640 RG 0.80 w
+48.0 388.3 516.0 93.5 re B
+BT 0.450 0.300 0.080 rg /F2 9.8 Tf 1 0 0 1 60.0 465.8 Tm (Important Rule Built Into the Project) Tj ET
+BT 0.350 0.240 0.080 rg /F1 9.4 Tf 1 0 0 1 60.0 450.8 Tm (ForestLens highlights 'candidate forest-cover loss' \(places that look like trees) Tj ET
+BT 0.350 0.240 0.080 rg /F1 9.4 Tf 1 0 0 1 60.0 437.3 Tm (disappeared\) so conservation teams and researchers know where to inspect on the) Tj ET
+BT 0.350 0.240 0.080 rg /F1 9.4 Tf 1 0 0 1 60.0 423.8 Tm (ground. It never claims that a change is illegal logging on its own, because) Tj ET
+BT 0.350 0.240 0.080 rg /F1 9.4 Tf 1 0 0 1 60.0 410.3 Tm (forest cover can also change due to fires, landslides, seasonal leaf shedding,) Tj ET
+BT 0.350 0.240 0.080 rg /F1 9.4 Tf 1 0 0 1 60.0 396.8 Tm (farming cycles \(jhum\), or cloud shadows.) Tj ET
+0.930 0.950 0.920 rg
+0.850 0.880 0.830 RG 0.50 w
+48.0 360.3 516.0 22.0 re B
+BT 0.090 0.230 0.150 rg /F2 11.5 Tf 1 0 0 1 58.0 367.3 Tm (2.  Study Regions Covered in Northeast India) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.8 Tf 1 0 0 1 48.0 342.3 Tm (You can switch between four real Northeast India forest landscapes from the left) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.8 Tf 1 0 0 1 48.0 328.5 Tm (sidebar, top dropdown, or the interactive Northeast India map:) Tj ET
+BT 0.100 0.240 0.160 rg /F2 9.6 Tf 1 0 0 1 56.0 310.7 Tm (- Kaziranga-Karbi Anglong Corridor \(Assam\):) Tj 0.160 0.210 0.180 rg /F1 9.6 Tf ( 184,200 ha primary pilot region linking) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 297.2 Tm (Kaziranga floodplains and Karbi hills along NH-715. Shows 5,420 ha candidate loss) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 283.7 Tm (across 184 flagged patches.) Tj ET
+BT 0.100 0.240 0.160 rg /F2 9.6 Tf 1 0 0 1 56.0 267.7 Tm (- Dihing Patkai-Upper Assam Rainforest \(Assam / Arunachal Border\):) Tj 0.160 0.210 0.180 rg /F1 9.6 Tf ( 146,500 ha lowland) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 254.2 Tm (rainforest tracked for extraction edges, tea-estate fringes, and natural riverbank) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 240.7 Tm (erosion \(3,380 ha candidate loss\).) Tj ET
+BT 0.100 0.240 0.160 rg /F2 9.6 Tf 1 0 0 1 56.0 224.7 Tm (- Garo Hills-Nongkhyllem Landscape \(Meghalaya\):) Tj 0.160 0.210 0.180 rg /F1 9.6 Tf ( 162,000 ha community-managed hill) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 211.2 Tm (mosaic with active jhum cultivation, dry-season fires, and concurrent secondary) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 197.7 Tm (regrowth \(7,150 ha candidate loss, 1,030 ha gain\).) Tj ET
+BT 0.100 0.240 0.160 rg /F2 9.6 Tf 1 0 0 1 56.0 181.7 Tm (- Dampa-Lushai Western Ridge \(Mizoram\):) Tj 0.160 0.210 0.180 rg /F1 9.6 Tf ( 129,800 ha steep-ridge tropical forest around) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 168.2 Tm (Dampa Tiger Reserve used to test terrain-shadow robustness \(3,890 ha candidate loss\).) Tj ET
+0.930 0.950 0.920 rg
+0.850 0.880 0.830 RG 0.50 w
+48.0 138.2 516.0 22.0 re B
+BT 0.090 0.230 0.150 rg /F2 11.5 Tf 1 0 0 1 58.0 145.2 Tm (3.  All Features in Your Project \(Page by Page\)) Tj ET
+BT 0.130 0.280 0.190 rg /F2 10.5 Tf 1 0 0 1 48.0 118.2 Tm (A. Navigation Shell, Search & Notifications) Tj ET
+BT 0.100 0.240 0.160 rg /F2 9.6 Tf 1 0 0 1 56.0 103.2 Tm (- Left Sidebar & Region Switcher:) Tj 0.160 0.210 0.180 rg /F1 9.6 Tf ( Switch cleanly between the 5 main pages \(Overview,) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 89.7 Tm (Change Map, Model Lab, Drivers & Risk, Reports & Runs\) or pick any of the 4 study) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 76.2 Tm (regions.) Tj ET
+0.85 0.88 0.84 RG 0.5 w 48.0 40 m 564.0 40 l S
+BT 0.40 0.47 0.42 rg /F1 8.2 Tf 1 0 0 1 48.0 26 Tm (ForestLens Project Guide - Simple English Overview) Tj ET
+BT 0.40 0.47 0.42 rg /F1 8.2 Tf 1 0 0 1 509.0 26 Tm (Page 1 of 3) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 7166 >>
+stream
+BT 0.100 0.240 0.160 rg /F2 9.6 Tf 1 0 0 1 56.0 744.0 Tm (- Global Search Bar:) Tj 0.160 0.210 0.180 rg /F1 9.6 Tf ( Type any region name, patch ID \(like KKA-041\), or driver \(like) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 730.5 Tm (fire or road\) to jump straight to that location on the Change Map.) Tj ET
+BT 0.100 0.240 0.160 rg /F2 9.6 Tf 1 0 0 1 56.0 714.5 Tm (- Priority Screening Queue \(Bell Icon\):) Tj 0.160 0.210 0.180 rg /F1 9.6 Tf ( Shows top urgent alerts for the selected) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 701.0 Tm (region; clicking an alert jumps directly to inspect it on the map, and clicking) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 687.5 Tm (outside or pressing Escape closes it.) Tj ET
+BT 0.130 0.280 0.190 rg /F2 10.5 Tf 1 0 0 1 48.0 669.5 Tm (B. Overview Page \(Executive Homepage\)) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.8 Tf 1 0 0 1 48.0 654.5 Tm (Designed to stay calm, clear, and uncluttered while showing the most important numbers) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.8 Tf 1 0 0 1 48.0 640.7 Tm (at a glance:) Tj ET
+BT 0.100 0.240 0.160 rg /F2 9.6 Tf 1 0 0 1 56.0 622.9 Tm (- 5 Summary KPI Cards:) Tj 0.160 0.210 0.180 rg /F1 9.6 Tf ( Shows Baseline Forest \(T1\), Current Forest \(T2\), Candidate) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 609.4 Tm (Loss \(ha and patch count\), Candidate Gain \(regrowth\), and Valid Clear Pixels \(% not) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 595.9 Tm (blocked by clouds\).) Tj ET
+BT 0.100 0.240 0.160 rg /F2 9.6 Tf 1 0 0 1 56.0 579.9 Tm (- Land-Cover Composition & Canopy Trajectory Charts:) Tj 0.160 0.210 0.180 rg /F1 9.6 Tf ( A donut chart breaking down) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 566.4 Tm (Stable Forest, Non-Forest, Candidate Loss, Gain, and Cloud-Masked area, plus a) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 552.9 Tm (2020-2025 bar/line trend of forest hectares and mean NDVI.) Tj ET
+BT 0.100 0.240 0.160 rg /F2 9.6 Tf 1 0 0 1 56.0 536.9 Tm (- Screening Alerts, Vulnerability Zones & Flagged Patches Table:) Tj 0.160 0.210 0.180 rg /F1 9.6 Tf ( Lists the highest-) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 523.4 Tm (priority patches with risk badges \(Low, Medium, High, Very High\). Clicking any row or) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 509.9 Tm (alert opens that exact patch on the map.) Tj ET
+BT 0.100 0.240 0.160 rg /F2 9.6 Tf 1 0 0 1 56.0 493.9 Tm (- Model & Pipeline Desk:) Tj 0.160 0.210 0.180 rg /F1 9.6 Tf ( Quick status tiles for Attention U-Net, TinyForestCD, NDVI) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 480.4 Tm (Baseline, and XGBoost Risk models.) Tj ET
+BT 0.130 0.280 0.190 rg /F2 10.5 Tf 1 0 0 1 48.0 462.4 Tm (C. Change Map Page \(Interactive Satellite & Layer Viewer\)) Tj ET
+BT 0.100 0.240 0.160 rg /F2 9.6 Tf 1 0 0 1 56.0 447.4 Tm (- Northeast India State Selector:) Tj 0.160 0.210 0.180 rg /F1 9.6 Tf ( A clickable map of all 8 Northeast states \(Sikkim,) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 433.9 Tm (Arunachal Pradesh, Assam, Meghalaya, Nagaland, Manipur, Mizoram, Tripura\) where pilot) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 420.4 Tm (states switch the active region.) Tj ET
+BT 0.100 0.240 0.160 rg /F2 9.6 Tf 1 0 0 1 56.0 404.4 Tm (- Satellite Imagery & Spectral Modes:) Tj 0.160 0.210 0.180 rg /F1 9.6 Tf ( Displays a top-down Sentinel-2 satellite image) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 390.9 Tm (backdrop with toggles for True Color \(natural green\), NIR False Color \(vegetation) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 377.4 Tm (shown in bright red/crimson\), and NDVI.) Tj ET
+BT 0.100 0.240 0.160 rg /F2 9.6 Tf 1 0 0 1 56.0 361.4 Tm (- Before \(T1\) / After \(T2\) Swipe Curtain:) Tj 0.160 0.210 0.180 rg /F1 9.6 Tf ( Drag a vertical slider across the map to) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 347.9 Tm (visually compare earlier forest cover \(T1\) against later exposed soil/clearing \(T2\).) Tj ET
+BT 0.100 0.240 0.160 rg /F2 9.6 Tf 1 0 0 1 56.0 331.9 Tm (- Layer Toggles & Model Mask Switcher:) Tj 0.160 0.210 0.180 rg /F1 9.6 Tf ( Switch between TinyForestCD, Attention U-Net,) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 318.4 Tm (U-Net, and NDVI masks, and toggle Loss polygons, Gain patches, Cloud masks,) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 304.9 Tm (Vulnerability heatmap, Fire hotspots, Roads, and Settlements.) Tj ET
+BT 0.100 0.240 0.160 rg /F2 9.6 Tf 1 0 0 1 56.0 288.9 Tm (- Custom AOI Box & Click-Anywhere Probe:) Tj 0.160 0.210 0.180 rg /F1 9.6 Tf ( Zoom/pan the map, click any patch or) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 275.4 Tm (coordinate to inspect latitude/longitude, elevation, slope, NDVI shift, and model) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 261.9 Tm (confidence, or drag a Custom AOI Box to estimate local hectares.) Tj ET
+BT 0.130 0.280 0.190 rg /F2 10.5 Tf 1 0 0 1 48.0 243.9 Tm (D. Model Lab Page \(AI Accuracy, Errors & Journal Integration\)) Tj ET
+BT 0.100 0.240 0.160 rg /F2 9.6 Tf 1 0 0 1 56.0 228.9 Tm (- 4-Model Comparison:) Tj 0.160 0.210 0.180 rg /F1 9.6 Tf ( Compares the simple NDVI Threshold baseline against U-Net) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 215.4 Tm (\(ResNet-34\), Attention U-Net, and TinyForestCD \(GGCA + OHEM\) using IoU, Precision,) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 201.9 Tm (Recall, F1-score, and Confusion Matrices.) Tj ET
+BT 0.100 0.240 0.160 rg /F2 9.6 Tf 1 0 0 1 56.0 185.9 Tm (- TinyForestCD Research Integration \(IEEE TGRS 2026\):) Tj 0.160 0.210 0.180 rg /F1 9.6 Tf ( Implements ideas from the) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 172.4 Tm (TinyForestCD paper: a lightweight 0.29M-parameter Siamese network using Global) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 158.9 Tm (Grouped Coordinate Attention \(GGCA\) and OHEM loss for imbalanced data, plus an) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 145.4 Tm (interactive GGCA group selector \(G = 2, 4, 8, 16\) and 11-model benchmark chart.) Tj ET
+BT 0.100 0.240 0.160 rg /F2 9.6 Tf 1 0 0 1 56.0 129.4 Tm (- Hard Tiles Error Analysis & Patch Size Sensitivity:) Tj 0.160 0.210 0.180 rg /F1 9.6 Tf ( Shows cropped Sentinel-2 True) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 115.9 Tm (Color & NIR images next to 8x8 pixel grids explaining tricky cases \(mountain shadows,) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 102.4 Tm (bamboo/tea confusion, narrow river strips\) and tests how minimum patch size filters) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 88.9 Tm (\(0 to 1 ha\) change results.) Tj ET
+BT 0.100 0.240 0.160 rg /F2 9.6 Tf 1 0 0 1 56.0 72.9 Tm (- Preprocessing & Spectral Bands Guide:) Tj 0.160 0.210 0.180 rg /F1 9.6 Tf ( Explains the 4-step data pipeline \(dry Nov-) Tj ET
+0.85 0.88 0.84 RG 0.5 w 48.0 40 m 564.0 40 l S
+BT 0.40 0.47 0.42 rg /F1 8.2 Tf 1 0 0 1 48.0 26 Tm (ForestLens Project Guide - Simple English Overview) Tj ET
+BT 0.40 0.47 0.42 rg /F1 8.2 Tf 1 0 0 1 509.0 26 Tm (Page 2 of 3) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 5264 >>
+stream
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 744.0 Tm (Feb windows, Cloud Score+ masking, 10 m grid alignment, Dynamic World proxy labels\)) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 730.5 Tm (and the 6 Sentinel-2 bands \(B2, B3, B4, B8, B11, B12\).) Tj ET
+BT 0.130 0.280 0.190 rg /F2 10.5 Tf 1 0 0 1 48.0 712.5 Tm (E. Drivers & Risk Page \(Why Change Might Happen & Action Plan\)) Tj ET
+BT 0.100 0.240 0.160 rg /F2 9.6 Tf 1 0 0 1 56.0 697.5 Tm (- Spatial Driver Overlays:) Tj 0.160 0.210 0.180 rg /F1 9.6 Tf ( Measures how much candidate loss sits near roads, VIIRS) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 684.0 Tm (fire hotspots, jhum/agricultural expansion, settlements, quarries, or river erosion) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 670.5 Tm (\(framed honestly as spatial overlap, not proof of cause\).) Tj ET
+BT 0.100 0.240 0.160 rg /F2 9.6 Tf 1 0 0 1 56.0 654.5 Tm (- XGBoost Vulnerability Prediction & Explainability:) Tj 0.160 0.210 0.180 rg /F1 9.6 Tf ( Ranks Low to Very High risk) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 641.0 Tm (zones \(ROC-AUC 0.84\) and uses SHAP feature bars to show which factors raise risk most) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 627.5 Tm (\(such as distance to forest edge, roads, and burn frequency\).) Tj ET
+BT 0.100 0.240 0.160 rg /F2 9.6 Tf 1 0 0 1 56.0 611.5 Tm (- Conservation & Monitoring Recommendations:) Tj 0.160 0.210 0.180 rg /F1 9.6 Tf ( Turns model numbers into clear next) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 598.0 Tm (steps for field teams \(for example, 10-day satellite watch, firebreak prep, or) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 584.5 Tm (checking highway permits\).) Tj ET
+BT 0.130 0.280 0.190 rg /F2 10.5 Tf 1 0 0 1 48.0 566.5 Tm (F. Reports & Runs Page \(Exports, History & Reference Paper\)) Tj ET
+BT 0.100 0.240 0.160 rg /F2 9.6 Tf 1 0 0 1 56.0 551.5 Tm (- Downloadable Exports & Printable Report:) Tj 0.160 0.210 0.180 rg /F1 9.6 Tf ( Export flagged patch tables as CSV, full) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 538.0 Tm (regional metadata as a JSON manifest, or print/save the formatted screening report as) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 524.5 Tm (a PDF.) Tj ET
+BT 0.100 0.240 0.160 rg /F2 9.6 Tf 1 0 0 1 56.0 508.5 Tm (- Analysis Run History & Run Comparison:) Tj 0.160 0.210 0.180 rg /F1 9.6 Tf ( Displays past analysis runs \(completed,) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 495.0 Tm (queued, and cloud-rejected failed runs\), lets you reproduce a snapshot run, and) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 481.5 Tm (compares any two runs side by side.) Tj ET
+BT 0.100 0.240 0.160 rg /F2 9.6 Tf 1 0 0 1 56.0 465.5 Tm (- Built-in Journal Reader & PDF Download:) Tj 0.160 0.210 0.180 rg /F1 9.6 Tf ( Includes an in-app Journal Reader modal) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 452.0 Tm (\(with Copy BibTeX\) and a direct PDF download for the TinyForestCD IEEE TGRS 2026) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 438.5 Tm (reference paper.) Tj ET
+0.930 0.950 0.920 rg
+0.850 0.880 0.830 RG 0.50 w
+48.0 408.5 516.0 22.0 re B
+BT 0.090 0.230 0.150 rg /F2 11.5 Tf 1 0 0 1 58.0 415.5 Tm (4.  How the End-to-End Pipeline Works \(Step by Step\)) Tj ET
+BT 0.100 0.240 0.160 rg /F2 9.6 Tf 1 0 0 1 56.0 390.5 Tm (- Step 1 - Collect Clean Satellite Images:) Tj 0.160 0.210 0.180 rg /F1 9.6 Tf ( Take Sentinel-2 Level-2A images from two) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 377.0 Tm (matching dry seasons \(Nov-Feb\) and mask out clouds using Cloud Score+.) Tj ET
+BT 0.100 0.240 0.160 rg /F2 9.6 Tf 1 0 0 1 56.0 361.0 Tm (- Step 2 - Classify Forest vs Non-Forest:) Tj 0.160 0.210 0.180 rg /F1 9.6 Tf ( Run segmentation models \(NDVI baseline,) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 347.5 Tm (U-Net, Attention U-Net, or TinyForestCD\) on aligned 10 m pixels.) Tj ET
+BT 0.100 0.240 0.160 rg /F2 9.6 Tf 1 0 0 1 56.0 331.5 Tm (- Step 3 - Detect Change & Calculate Area:) Tj 0.160 0.210 0.180 rg /F1 9.6 Tf ( Compare Before and After masks on valid) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 318.0 Tm (pixels only: Area \(ha\) = Number of pixels x 100 m2 / 10,000 \(applying the FAO 0.5 ha) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 304.5 Tm (= 50 pixel filter\).) Tj ET
+BT 0.100 0.240 0.160 rg /F2 9.6 Tf 1 0 0 1 56.0 288.5 Tm (- Step 4 - Overlay Drivers & Risk:) Tj 0.160 0.210 0.180 rg /F1 9.6 Tf ( Check overlap with fire, roads, terrain slope, and) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 275.0 Tm (settlements, then score future monitoring priority with XGBoost.) Tj ET
+BT 0.100 0.240 0.160 rg /F2 9.6 Tf 1 0 0 1 56.0 259.0 Tm (- Step 5 - Review & Export:) Tj 0.160 0.210 0.180 rg /F1 9.6 Tf ( Inspect flagged patches visually on the Change Map and) Tj ET
+BT 0.160 0.210 0.180 rg /F1 9.6 Tf 1 0 0 1 66.0 245.5 Tm (export a CSV/JSON/PDF brief for human verification on the ground.) Tj ET
+0.85 0.88 0.84 RG 0.5 w 48.0 40 m 564.0 40 l S
+BT 0.40 0.47 0.42 rg /F1 8.2 Tf 1 0 0 1 48.0 26 Tm (ForestLens Project Guide - Simple English Overview) Tj ET
+BT 0.40 0.47 0.42 rg /F1 8.2 Tf 1 0 0 1 509.0 26 Tm (Page 3 of 3) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000128 00000 n 
+0000000198 00000 n 
+0000000273 00000 n 
+0000006286 00000 n 
+0000006422 00000 n 
+0000013640 00000 n 
+0000013776 00000 n 
+0000019092 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+19229
+%%EOF
