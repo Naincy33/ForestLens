@@ -158,10 +158,12 @@ export function OverviewPage({
       {/* Row 2: 3 Core Analytical Cards */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         {/* Card A: Land Cover Composition Donut */}
-        <div className="relative overflow-hidden rounded-2xl border border-[#E2E6DC] bg-white p-5 shadow-[0_1px_2px_rgba(23,59,39,0.03)] lg:col-span-4 flex flex-col justify-between">
-          <BotanicalCornerSpray className="absolute -bottom-2 -left-2 h-24 w-24 opacity-85" />
+        <div className="relative rounded-2xl border border-[#E2E6DC] bg-white p-5 shadow-[0_1px_2px_rgba(23,59,39,0.03)] lg:col-span-4 flex flex-col justify-between">
+          <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl">
+            <BotanicalCornerSpray className="absolute -bottom-2 -left-2 h-24 w-24 opacity-85" />
+          </div>
 
-          <div className="flex items-center justify-between">
+          <div className="relative z-10 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <LeafHeaderAccent />
               <h2 className="text-[15px] font-semibold text-[#15281D]">
@@ -173,55 +175,63 @@ export function OverviewPage({
             </span>
           </div>
 
-          <div className="relative z-10 my-3 flex flex-col items-center gap-4 sm:flex-row">
-            <div className="relative h-44 w-44 shrink-0">
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={region.landCoverBreakdown}
-                    dataKey="ha"
-                    nameKey="name"
-                    innerRadius={52}
-                    outerRadius={76}
-                    paddingAngle={2}
-                    stroke="none"
-                  >
-                    {region.landCoverBreakdown.map((entry) => (
-                      <Cell key={entry.name} fill={entry.color} />
-                    ))}
-                  </Pie>
-                  <Tooltip
-                    formatter={(val: number) => `${formatHa(val)} ha`}
-                    contentStyle={{
-                      borderRadius: '12px',
-                      border: '1px solid #DFE5D8',
-                      fontSize: '12px',
-                    }}
-                  />
-                </PieChart>
-              </ResponsiveContainer>
-              <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-                <span className="text-[17px] font-bold tracking-tight text-[#14271C] tabular-nums">
+          <div className="relative z-10 my-3 flex flex-col items-center gap-3.5 sm:flex-row lg:flex-col xl:flex-row">
+            <div className="relative h-36 w-36 shrink-0 xl:h-40 xl:w-40">
+              <div className="pointer-events-none absolute inset-0 z-0 flex flex-col items-center justify-center text-center">
+                <span className="text-[15px] xl:text-[16px] font-bold tracking-tight text-[#14271C] tabular-nums">
                   {(region.totalAreaHa / 1000).toFixed(1)}k ha
                 </span>
-                <span className="text-[10.5px] font-medium text-[#6B7A6E]">AOI Total</span>
+                <span className="text-[10px] font-medium text-[#6B7A6E]">AOI Total</span>
+              </div>
+              <div className="relative z-10 h-full w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={region.landCoverBreakdown}
+                      dataKey="ha"
+                      nameKey="name"
+                      innerRadius={45}
+                      outerRadius={66}
+                      paddingAngle={2}
+                      stroke="none"
+                    >
+                      {region.landCoverBreakdown.map((entry) => (
+                        <Cell key={entry.name} fill={entry.color} />
+                      ))}
+                    </Pie>
+                    <Tooltip
+                      formatter={(val: number) => `${formatHa(val)} ha`}
+                      allowEscapeViewBox={{ x: true, y: true }}
+                      wrapperStyle={{ zIndex: 30, pointerEvents: 'none' }}
+                      contentStyle={{
+                        borderRadius: '12px',
+                        border: '1px solid #DFE5D8',
+                        backgroundColor: 'rgba(255, 255, 255, 0.97)',
+                        boxShadow: '0 8px 24px rgba(20, 39, 28, 0.12)',
+                        fontSize: '12px',
+                        padding: '6px 10px',
+                        whiteSpace: 'nowrap',
+                      }}
+                    />
+                  </PieChart>
+                </ResponsiveContainer>
               </div>
             </div>
 
-            <div className="w-full space-y-2">
+            <div className="w-full min-w-0 flex-1 space-y-2">
               {region.landCoverBreakdown.map((item) => (
                 <div
                   key={item.name}
-                  className="flex items-center justify-between text-[12px]"
+                  className="flex items-center justify-between gap-2 text-[11.5px]"
                 >
-                  <div className="flex items-center gap-2 min-w-0">
+                  <div className="flex min-w-0 items-center gap-1.5">
                     <span
                       className="h-2.5 w-2.5 shrink-0 rounded-full"
                       style={{ backgroundColor: item.color }}
                     />
                     <span className="truncate text-[#485A4D]">{item.name}</span>
                   </div>
-                  <span className="ml-2 font-semibold text-[#18291E] tabular-nums">
+                  <span className="shrink-0 font-semibold text-[#18291E] tabular-nums">
                     {item.pct.toFixed(1)}%
                   </span>
                 </div>
