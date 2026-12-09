@@ -6,3 +6,9 @@ __pycache__/
 node_modules/
 dist/
 *.tsbuildinfo
+.venv/
+# ML model weights (download with: python ml/download_model.py)
+ml/weights/
+# Generated satellite pairs and results (recreate with: python ml/setup_demo_pairs.py)
+data/pairs/
+.env.local
