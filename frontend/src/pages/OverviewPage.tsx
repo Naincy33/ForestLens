@@ -231,6 +231,7 @@ export function OverviewPage({ site, sites, onSelectSite, onNavigate }: Overview
 
       {/* Before / after · drivers · priority patches */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+<<<<<<< HEAD
         <div className={`${card} lg:col-span-5`}>
           <CardTitle
             title="Before & After"
@@ -255,6 +256,99 @@ export function OverviewPage({ site, sites, onSelectSite, onNavigate }: Overview
                 <Loader2 className="h-6 w-6 animate-spin text-[#6A7B6E]" />
               </div>
             )}
+=======
+        {/* Card A: Land Cover Composition Donut */}
+        <div className="relative min-w-0 rounded-2xl border border-[#E2E6DC] bg-white p-5 shadow-[0_1px_2px_rgba(23,59,39,0.03)] lg:col-span-4 flex flex-col justify-between">
+          <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl">
+            <BotanicalCornerSpray className="absolute -bottom-2 -left-2 h-24 w-24 opacity-85" />
+          </div>
+
+          <div className="relative z-10 flex items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-2">
+              <LeafHeaderAccent />
+              <h2 className="truncate text-[15px] font-semibold text-[#15281D]">
+                Land-Cover Composition
+              </h2>
+            </div>
+            <span className="shrink-0 text-[11.5px] font-medium text-[#6B7A6E]">
+              {activeDatePair.id}
+            </span>
+          </div>
+
+          <div className="relative z-10 my-3 flex flex-col items-center gap-3.5 sm:flex-row lg:flex-col">
+            <div className="relative h-36 w-36 shrink-0">
+              <div className="pointer-events-none absolute inset-0 z-0 flex flex-col items-center justify-center text-center">
+                <span className="text-[15px] font-bold tracking-tight text-[#14271C] tabular-nums">
+                  {(region.totalAreaHa / 1000).toFixed(1)}k ha
+                </span>
+                <span className="text-[10px] font-medium text-[#6B7A6E]">AOI Total</span>
+              </div>
+              <div className="relative z-10 h-full w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={region.landCoverBreakdown}
+                      dataKey="ha"
+                      nameKey="name"
+                      innerRadius={45}
+                      outerRadius={66}
+                      paddingAngle={2}
+                      stroke="none"
+                    >
+                      {region.landCoverBreakdown.map((entry) => (
+                        <Cell key={entry.name} fill={entry.color} />
+                      ))}
+                    </Pie>
+                    <Tooltip
+                      formatter={(val: number) => `${formatHa(val)} ha`}
+                      allowEscapeViewBox={{ x: true, y: true }}
+                      wrapperStyle={{ zIndex: 50, pointerEvents: 'none' }}
+                      contentStyle={{
+                        borderRadius: '12px',
+                        border: '1px solid #DFE5D8',
+                        backgroundColor: 'rgba(255, 255, 255, 0.98)',
+                        boxShadow: '0 8px 24px rgba(20, 39, 28, 0.14)',
+                        fontSize: '12px',
+                        padding: '6px 10px',
+                        whiteSpace: 'nowrap',
+                      }}
+                    />
+                  </PieChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+
+            <div className="w-full min-w-0 space-y-1.5">
+              {region.landCoverBreakdown.map((item) => (
+                <div
+                  key={item.name}
+                  className="flex items-center justify-between gap-2 text-[12px]"
+                >
+                  <div className="flex min-w-0 items-center gap-2">
+                    <span
+                      className="h-2.5 w-2.5 shrink-0 rounded-full"
+                      style={{ backgroundColor: item.color }}
+                    />
+                    <span className="truncate text-[#485A4D]">{item.name}</span>
+                  </div>
+                  <span className="shrink-0 font-semibold text-[#18291E] tabular-nums">
+                    {item.pct.toFixed(1)}%
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="relative z-10 flex justify-end">
+            <button
+              type="button"
+              onClick={() => onNavigate('map')}
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#355640] hover:text-[#173B27]"
+            >
+              <span>Inspect Layers</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+>>>>>>> origin/feature/frontend-setup
           </div>
           <input
             type="range"
