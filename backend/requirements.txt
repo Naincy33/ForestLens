@@ -1,0 +1,12 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+numpy>=1.26
+rasterio>=1.4
+onnxruntime>=1.18
+pillow>=10
+pystac-client>=0.8
+planetary-computer>=1.0
+scipy
+scikit-learn
+joblib

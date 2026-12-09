@@ -1,0 +1,756 @@
+% =====================================================================
+%  ForestLens - Mini Project Report (B.M.S. College of Engineering)
+%  Compile on Overleaf with pdfLaTeX. Upload this file plus the
+%  figures/ folder. Fill in the \guidename and \guidedesignation macros.
+% =====================================================================
+\documentclass[12pt,a4paper,oneside]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[a4paper,left=1.25in,right=1in,top=1in,bottom=1in]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\graphicspath{{figures/}}
+\onehalfspacing
+\setlength{\parskip}{4pt}
+
+% ---------- Project details (edit these) ----------
+\newcommand{\projecttitle}{ForestLens: AI-Assisted Forest Change Monitoring for Northeast India using Sentinel-2 Imagery}
+\newcommand{\guidename}{Prof.\ GUIDE NAME}
+\newcommand{\guidedesignation}{Assistant Professor}
+\newcommand{\academicyear}{2026--2027}
+
+% ---------- Headings ----------
+\titleformat{\chapter}[display]{\normalfont\bfseries\centering}{\Large CHAPTER \thechapter}{8pt}{\LARGE}
+\titlespacing*{\chapter}{0pt}{-10pt}{20pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small ForestLens}
+\fancyhead[R]{\small Dept.\ of CSE, BMSCE}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible}
+
+\begin{document}
+
+%---------------- TITLE PAGE ----------------
+\begin{titlepage}
+\centering
+{\large\bfseries VISVESVARAYA TECHNOLOGICAL UNIVERSITY\par}
+{\normalsize Belagavi, Karnataka -- 590 018\par}
+\vspace{0.6in}
+{\large A Mini Project Report on\par}
+\vspace{0.15in}
+{\Large\bfseries \projecttitle\par}
+\vspace{0.35in}
+{\normalsize Submitted in partial fulfillment of the requirements for the award of the degree of\par}
+{\large\bfseries Bachelor of Engineering in Computer Science and Engineering\par}
+\vspace{0.35in}
+{\normalsize Submitted by\par}
+\vspace{0.1in}
+\begin{tabular}{ll}
+KHUSHI SHRIVASTAV & 1BF24CS139\\
+KOMAL GUPTA & 1BF24CS144\\
+MIMANSA SHARMA & 1BF24CS173\\
+NAINCY & 1BF24CS186\\
+\end{tabular}
+\par\vspace{0.35in}
+{\normalsize Under the guidance of\par}
+{\large\bfseries \guidename\par}
+{\normalsize \guidedesignation, Department of CSE\par}
+\vfill
+{\large\bfseries DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING\par}
+{\large\bfseries B.M.S. COLLEGE OF ENGINEERING\par}
+{\normalsize (Autonomous Institution under VTU)\par}
+{\normalsize Bull Temple Road, Bengaluru -- 560 019\par}
+\vspace{0.1in}
+{\normalsize \academicyear\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+
+%---------------- ABSTRACT ----------------
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+Forests are essential to biodiversity, carbon storage, water regulation and climate resilience. Forest cover can be altered by land-use conversion, shifting cultivation, infrastructure development, fires, logging and other disturbances. Timely identification of such changes is important for conservation planning, yet field surveys alone are costly and difficult to repeat over large or remote areas. ForestLens is a prototype AI-assisted forest change monitoring platform that compares Sentinel-2 satellite images of the same place at two dates, predicts a pixel-level forest-loss mask, estimates the probable reasons for the loss and presents the results on an interactive web map focused on Northeast India.
+
+The project was carried out in two stages. In the first stage, the team trained a baseline U-Net-style segmentation network on a pilot area in Meghalaya. Two six-band Sentinel-2 observations (2022--2024) were stacked into a 12-channel input and trained on approximately 200 patches with labels derived from the Hansen Global Forest Change product. On its test split this baseline reached precision 30.64\%, recall 63.26\%, F1-score 41.28\% and intersection over union (IoU) 26.01\%. Because the training set was small, the second stage integrated a published, pretrained Attention Siamese U-Net change-detection model (trained by its authors on Ukrainian forests) into a complete working system. The deployed pipeline downloads cloud-masked Sentinel-2 composites for any location from Microsoft Planetary Computer, builds ten input channels per date (six reflectance bands plus NDVI, NBR, NDMI and NBR2), runs the model with a sliding window, and scores the output against Hansen Global Forest Change v1.12.
+
+The system was evaluated on 14 sites for 2020$\rightarrow$2024. In the model's validated regions the F1-score against Hansen loss was 0.80 (Ukraine), 0.49 (Germany) and 0.54 (Sweden). In Northeast India, where June--August images are cloud-covered, dry-season (November--February) composites were used. Across ten Northeast India sites the model was precise (precision 0.58--0.85) but missed much of the reference loss (recall 0.02--0.41), largely because shifting-cultivation (jhum) plots cleared in 2020--2022 had regrown by 2024. Against reference loss that is still visible in the imagery, F1 ranged from 0.26 to 0.65. A rule-based module estimates probable drivers for each detected loss patch from 10~m land cover after the change, a burn index and patch shape; in Northeast India it attributes most detected loss to shifting cultivation. These are estimates from indirect evidence, not ground-verified causes.
+
+The software consists of a Python geospatial and ONNX inference package, a FastAPI backend and a React web application with a Leaflet satellite map. ForestLens does not claim a new deep-learning architecture; its contribution is an end-to-end, reproducible workflow and an accessible monitoring interface, together with an honest evaluation of where the model works and where it does not. It is intended as a decision-support prototype for preliminary screening, not as a replacement for field inspection or official forest inventories.
+\clearpage
+
+%---------------- DECLARATION ----------------
+\chapter*{Declaration}
+\addcontentsline{toc}{chapter}{Declaration}
+We hereby declare that the Mini Project work entitled ``\projecttitle'' is a bonafide work and has been carried out by us under the guidance of \guidename, \guidedesignation, Department of Computer Science and Engineering, B.M.S. College of Engineering, Bengaluru, in partial fulfillment of the requirements of the degree of Bachelor of Engineering in Computer Science and Engineering of Visvesvaraya Technological University, Belagavi. We further declare that, to the best of our knowledge and belief, this project has not been submitted either in part or in full to any other university for the award of any degree.
+
+\vspace{0.3in}
+\noindent Candidate details:\par\vspace{0.15in}
+\begin{center}
+\begin{tabularx}{\textwidth}{|c|X|c|c|}\hline
+\textbf{Sl. No.} & \textbf{Student Name} & \textbf{USN} & \textbf{Student's Signature}\\\hline
+1 & KHUSHI SHRIVASTAV & 1BF24CS139 & \\ [0.35in]\hline
+2 & KOMAL GUPTA & 1BF24CS144 & \\ [0.35in]\hline
+3 & MIMANSA SHARMA & 1BF24CS173 & \\ [0.35in]\hline
+4 & NAINCY & 1BF24CS186 & \\ [0.35in]\hline
+\end{tabularx}
+\end{center}
+\vspace{0.25in}
+Place: Bengaluru\hfill Date: \rule{1.3in}{0.4pt}
+
+\vspace{0.45in}
+Certified that these candidates are students of the Department of Computer Science and Engineering, B.M.S. College of Engineering. They have carried out the mini project work entitled ``\projecttitle'' as Mini Project work, in partial fulfillment of the requirements for the award of the B.E. degree by VTU.
+
+\vspace{0.45in}
+Guide Name: \guidename\hfill Date: \rule{1.3in}{0.4pt}\par\vspace{0.35in}
+Signature: \rule{2.2in}{0.4pt}
+\clearpage
+
+%---------------- ACKNOWLEDGMENT ----------------
+\chapter*{Acknowledgment}
+\addcontentsline{toc}{chapter}{Acknowledgment}
+We express our sincere gratitude to our project guide, \guidename, Department of Computer Science and Engineering, B.M.S. College of Engineering, for the guidance, encouragement and valuable suggestions provided throughout the development of this mini project. The guidance helped us understand the challenges involved in combining satellite image processing, machine learning and software development into a single workflow.
+
+We thank Dr.\ Selva Kumar S, Head of the Department of Computer Science and Engineering, and all faculty members of the department for providing the academic environment and support required to carry out this work. We acknowledge the European Space Agency (Sentinel-2), Microsoft Planetary Computer, the University of Maryland Global Forest Change team, Impact Observatory and Esri, and the authors of the open pretrained change-detection model used in this project, whose openly available data and software made this work possible.
+
+Finally, we thank our teammates, friends and families for their cooperation, feedback and encouragement during the completion of this project.
+\clearpage
+
+%---------------- CONTENTS ----------------
+\tableofcontents
+\clearpage
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+\clearpage
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+\clearpage
+\pagenumbering{arabic}
+
+%================ CHAPTER 1 ================
+\chapter{Introduction}
+\section{Background}
+Forests support ecological balance by storing carbon, maintaining habitats, regulating local climates and contributing to soil and water conservation. Forest loss and degradation reduce these benefits and increase environmental vulnerability. Monitoring forest change requires observations that are spatially consistent and repeatable over time. Satellite remote sensing provides such observations by recording reflected electromagnetic energy across multiple spectral bands.
+
+The European Space Agency's Sentinel-2 mission provides free multispectral observations suitable for land and vegetation monitoring. Its Multispectral Instrument records visible, near-infrared, red-edge and short-wave infrared bands at 10--60~m resolution, with a revisit time of about five days \cite{drusch2012}. The Sentinel-2 archive can be accessed through cloud platforms such as Google Earth Engine \cite{gorelick2017} and Microsoft Planetary Computer \cite{planetarycomputer}, which allow images to be searched, filtered and read without downloading whole scenes.
+
+Northeast India (Arunachal Pradesh, Assam, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim and Tripura) is one of the most forested and biodiverse parts of the country. It is also a region where forest cover changes quickly, mainly through shifting cultivation (locally called \emph{jhum}), plantation expansion, infrastructure development and fire. Persistent monsoon cloud cover from June to September makes optical satellite monitoring of this region harder than in most other places.
+
+ForestLens applies satellite imagery and deep learning to this problem. It compares images of the same place from two years, uses a segmentation model to identify pixels that represent forest loss, estimates the likely reason for each patch of loss, and presents everything on a web map so that users can inspect the evidence without handling large raster files.
+
+\section{Motivation}
+Manual forest surveys provide important ground information but require significant time, personnel and travel, especially in remote or hilly terrain such as the Garo, Khasi and Jaintia hills or the Mizo hills. Visual comparison of satellite scenes is also slow and can be inconsistent when performed manually. A computer-assisted workflow can screen large areas, highlight locations that warrant attention and support repeatable comparisons between dates.
+
+The motivation for ForestLens is therefore to build a practical, working prototype that combines multitemporal satellite data, vegetation indicators, deep-learning-based change detection, driver estimation and web-based visualisation, while reporting the model's limitations transparently.
+
+\section{Scope of the Project}
+The scope of the mini project is:
+\begin{itemize}[leftmargin=*]
+  \item A baseline experiment: training a U-Net-style model with a 12-channel input on a Meghalaya pilot area (2022--2024) with Hansen-derived proxy labels.
+  \item A deployed pipeline using a published pretrained Attention Siamese U-Net change-detection model on Sentinel-2 L2A imagery.
+  \item Automatic download of cloud-masked seasonal composites for any location, with a dry-season option for monsoon regions such as Northeast India.
+  \item Evaluation against Hansen Global Forest Change v1.12 for 14 sites: 10 in Northeast India and 4 outside India for comparison.
+  \item A rule-based estimate of the probable drivers of each detected loss patch.
+  \item A web application with a FastAPI backend and a React frontend, including an interactive Northeast India risk map with zoom-in before/after overlays.
+\end{itemize}
+The project does not claim to provide a legally authoritative forest inventory, real-time monitoring, species identification or verified causal attribution of forest loss. Predictions are intended for preliminary screening and must be checked against independent information.
+
+\section{Problem Statement}
+There is a need for an accessible workflow that can compare multitemporal satellite imagery over a selected region, identify candidate forest-cover loss at pixel level and indicate its likely cause. Existing satellite products and research models are useful, but their outputs are spread across separate tools and require specialist geospatial knowledge. ForestLens addresses this integration problem.
+
+\noindent\textbf{Formal problem statement:} Given two co-registered multispectral satellite observations $I_{t_1}$ and $I_{t_2}$ of the same area, estimate a binary change mask $M$ in which each pixel indicates whether forest loss is detected between the two observations:
+\[
+  f_\theta(I_{t_1},I_{t_2}) \rightarrow M, \qquad M(x,y)\in\{0,1\}.
+\]
+In addition, for every connected region of $M$, assign a probable driver label $d \in \mathcal{D}$ (for example shifting cultivation, fire or infrastructure) from auxiliary evidence. Both outputs are model estimates and are subject to uncertainty in the input imagery, reference labels and model generalisation.
+
+\section{SDG Justification}
+The primary Sustainable Development Goal aligned with ForestLens is \textbf{SDG 15: Life on Land}, in particular target 15.2 (sustainable management of forests and halting deforestation). The project explores the use of satellite imagery and AI-assisted analysis to identify forest-cover loss and its likely drivers, which can help prioritise locations for inspection and conservation discussion. The project also connects indirectly to SDG 13: Climate Action, because forests store carbon and support climate resilience; however, SDG 15 is the primary goal.
+
+%================ CHAPTER 2 ================
+\chapter{Literature Survey}
+\section{Review of Related Work}
+The following studies establish the remote-sensing, vegetation-index and deep-learning foundations relevant to ForestLens. Each study is summarised in relation to the project rather than treated as direct validation of the prototype.
+
+\subsection*{1. Hansen et al. (2013) -- Global forest-cover change}
+Hansen et al.\ presented global 30~m maps of tree-cover extent and annual forest loss from Landsat time series \cite{hansen2013}. ForestLens uses the 2024 v1.12 release as a reference for evaluation. Tree-cover loss is not automatically equivalent to permanent deforestation, and the product's spatial resolution and timing differ from the Sentinel-2 imagery.
+
+\subsection*{2. Drusch et al. (2012) -- Sentinel-2 mission}
+Drusch et al.\ described the Sentinel-2 mission, its multispectral instrument and its intended land-monitoring applications \cite{drusch2012}. Its spectral bands, including the short-wave infrared bands used for burn and moisture indices, and its revisit capability make it the principal image source for ForestLens.
+
+\subsection*{3. Gorelick et al. (2017) -- Google Earth Engine}
+Gorelick et al.\ introduced Google Earth Engine as a cloud platform for planetary-scale geospatial analysis \cite{gorelick2017}. It was used in the team's baseline data preparation. The deployed system uses the similar STAC-based Microsoft Planetary Computer, which needs no account \cite{planetarycomputer}.
+
+\subsection*{4. Rouse et al. (1974) -- Vegetation index foundations}
+Rouse et al.\ described the use of red and near-infrared measurements to estimate vegetation conditions \cite{rouse1974}. This work is foundational to the Normalized Difference Vegetation Index (NDVI), which ForestLens uses both as a model input channel and as a check on visible vegetation loss.
+
+\subsection*{5. Tucker (1979) -- Red and photographic infrared combinations}
+Tucker demonstrated the usefulness of red and near-infrared combinations for monitoring vegetation \cite{tucker1979}, providing historical context for the spectral-index stage of the pipeline.
+
+\subsection*{6. Ronneberger et al. (2015) -- U-Net}
+Ronneberger et al.\ proposed U-Net, an encoder-decoder convolutional architecture with skip connections for pixel-level segmentation \cite{ronneberger2015}. It is the basis of both the team's baseline model and the pretrained Siamese model used in deployment.
+
+\subsection*{7. Oktay et al. (2018) -- Attention U-Net}
+Oktay et al.\ added attention gates to U-Net skip connections so that the decoder focuses on relevant regions \cite{oktay2018}. The deployed ForestLens model uses attention gates of this kind.
+
+\subsection*{8. Tewkesbury et al. (2015) -- Optical image change detection review}
+Tewkesbury et al.\ reviewed optical change-detection techniques and highlighted that image registration, radiometric consistency and the definition of change are central to reliable results \cite{tewkesbury2015}. These considerations shaped the ForestLens preprocessing (common grid, harmonised reflectance, cloud masking, seasonal composites).
+
+\subsection*{9. You et al. (2020) -- Multi-source change detection survey}
+You et al.\ surveyed change-detection methods across multi-source and multi-objective scenarios \cite{you2020}, reinforcing the need to match the approach to the available data and the target change class.
+
+\subsection*{10. Yang et al. (2021) -- Deep Siamese networks}
+Yang et al.\ studied deep Siamese networks for remote-sensing change detection \cite{yang2021}. Siamese architectures extract features from both dates with shared weights and compare them, which is the design of the deployed ForestLens model.
+
+\subsection*{11. Afaq and Manocha (2021) -- Change-detection techniques review}
+Afaq and Manocha reviewed algebra-based, transformation-based and learning-based change detection \cite{afaq2021}. ForestLens adopts a learning-based model while retaining spectral indices for interpretation and driver estimation.
+
+\subsection*{12. John and Zhang (2022) -- Attention U-Net for deforestation}
+John and Zhang applied Attention U-Net to deforestation detection and compared it with other segmentation architectures \cite{john2022}, supporting the use of attention mechanisms for forest-loss mapping.
+
+\subsection*{13. Kalinaki et al. (2023) -- Attention residual U-Net}
+Kalinaki et al.\ proposed an attention residual U-Net for forest-change detection on Sentinel-2 imagery with a loss designed for class imbalance \cite{kalinaki2023}. It motivates future experiments with residual blocks and imbalance-aware losses.
+
+\subsection*{14. Forest change detection in Hunan using Sentinel-2 (2023)}
+This study compared U-Net++, U-Net, LinkNet, DeepLabV3+ and STANet on Sentinel-2 imagery in mountainous forest \cite{hunan2023}. It shows that model and loss choice matter in hilly terrain similar to Northeast India, although results cannot be transferred directly between regions.
+
+\subsection*{15. Andresini et al. (2023) -- SENECA}
+Andresini et al.\ combined Siamese networks with active-transfer learning to reduce labelling cost \cite{andresini2023}. Transfer learning is a natural next step for adapting the pretrained model to Northeast India with few local labels.
+
+\subsection*{16. Developments in deep learning for change detection (2024)}
+This review summarises convolutional, attention and transformer approaches to remote-sensing change detection \cite{dlreview2024} and emphasises robust evaluation, which ForestLens follows by reporting results separately for validated and untested regions.
+
+\subsection*{17. Hewarathna et al. (2024) -- Siamese Attention U-Net}
+Hewarathna et al.\ presented a Siamese Attention U-Net for change detection in forest ecosystems \cite{hewarathna2024}. This is the same family of architecture as the pretrained model deployed in ForestLens.
+
+\subsection*{18. Optical vegetation indices review (2022)}
+This review notes that vegetation-index results depend on the index, sensor, quality control and compositing method \cite{vi2022}. ForestLens therefore uses indices as supporting evidence rather than as a sole criterion for forest loss.
+
+\subsection*{19. Karra et al. (2021) -- Global 10 m land use/land cover}
+Karra et al.\ produced annual global 10~m land-cover maps from Sentinel-2 with deep learning \cite{karra2021}. ForestLens uses this product (Impact Observatory / Esri, v02) to see what land replaced lost forest, which is the main input to driver estimation.
+
+\subsection*{20. Key and Benson (2006) -- Normalized Burn Ratio}
+Key and Benson defined the Normalized Burn Ratio (NBR) and its difference (dNBR) for burn severity assessment \cite{keybenson2006}. ForestLens uses NBR as a model input and dNBR as the burn signal in driver estimation.
+
+\subsection*{21. TinyForestCD (IEEE TGRS)}
+TinyForestCD proposes a lightweight approach for detecting forest changes in Sentinel-2 imagery \cite{tinyforestcd}. It is relevant to the project's interest in efficient models that can run on a CPU server. The present report treats it as related research and does not reproduce its method or results.
+
+\section{Research Gap}
+The literature shows strong progress in satellite forest monitoring and deep-learning change detection. However, for a region such as Northeast India there remains a practical gap: data preparation, model inference, accuracy checking, driver interpretation and visualisation are usually separate steps that need specialist tools, and most published models are trained and tested on temperate or Amazonian forests. ForestLens addresses the integration gap with one end-to-end workflow and a map-based interface, and addresses the evaluation gap by measuring how a model trained elsewhere behaves on Northeast Indian forests. It does not claim a new neural-network architecture.
+
+%================ CHAPTER 3 ================
+\chapter{Software and Hardware Requirement Specification}
+\section{Functional Requirements}
+\begin{enumerate}[leftmargin=*]
+  \item The system shall list analysed sites and show them as risk markers on a map of Northeast India.
+  \item On selecting a site, the system shall zoom to it and overlay the before image, after image, detected loss and comparison with the reference data at the correct geographic position.
+  \item The system shall report forest-loss percentage, area in hectares and accuracy against Hansen Global Forest Change.
+  \item The system shall estimate and display the probable drivers of the detected loss.
+  \item The user shall be able to analyse a new location by clicking on the map or entering coordinates and years.
+  \item The user shall be able to upload their own before/after GeoTIFF pair, change the detection threshold and download the loss mask as a GeoTIFF.
+\end{enumerate}
+
+\section{Non-Functional Requirements}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Performance:} inference on a 512$\times$512 pixel (about 5~km) tile in a few seconds on a CPU; a new location fetched and analysed in 1--3 minutes.
+  \item \textbf{Cost:} only free, openly licensed data and software; no paid API keys.
+  \item \textbf{Transparency:} accuracy shown next to every result, with untested regions clearly labelled.
+  \item \textbf{Portability:} backend packaged as a Docker image; frontend is a static web build.
+\end{itemize}
+
+\section{Software Requirements}
+\begin{table}[H]
+\centering
+\caption{Software requirements for ForestLens}
+\begin{tabularx}{\textwidth}{p{0.3\textwidth}X}\toprule
+\textbf{Software / Library} & \textbf{Purpose}\\\midrule
+Python 3.12 & Data preparation, inference and backend.\\
+Google Colab, PyTorch & Training of the team's baseline U-Net (stage 1).\\
+pystac-client, planetary-computer & Searching and signing Sentinel-2 and land-cover data on Microsoft Planetary Computer.\\
+Rasterio / GDAL & Reading cloud-hosted rasters, reprojection to a common grid, writing GeoTIFFs.\\
+NumPy, SciPy & Array operations, compositing, connected-component labelling of loss patches.\\
+ONNX Runtime & CPU inference of the pretrained Attention Siamese U-Net.\\
+Pillow & Rendering PNG previews and overlays.\\
+FastAPI, Uvicorn & REST backend for listing sites, analysis, fetching and uploads.\\
+React 19, TypeScript, Vite & Web frontend.\\
+Tailwind CSS, lucide-react & Styling and icons.\\
+Leaflet, React-Leaflet & Interactive satellite map and georeferenced image overlays.\\
+Docker & Packaging the backend for deployment.\\
+Git and GitHub & Version control and collaboration.\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\section{Hardware Requirements}
+\begin{table}[H]
+\centering
+\caption{Hardware requirements}
+\begin{tabularx}{\textwidth}{p{0.3\textwidth}X}\toprule
+\textbf{Component} & \textbf{Requirement / Purpose}\\\midrule
+Processor & Any modern multi-core CPU; inference runs on CPU.\\
+RAM & 8~GB minimum; 16~GB recommended.\\
+Storage & About 1~GB for the model, dependencies and demo sites.\\
+GPU & Not required for deployment; a Colab GPU was used for baseline training.\\
+Internet & Required to fetch imagery and map tiles.\\
+\bottomrule\end{tabularx}
+\end{table}
+
+%================ CHAPTER 4 ================
+\chapter{Design}
+\section{High Level Design}
+ForestLens is organised as a pipeline with five stages: data acquisition, preprocessing, model inference with accuracy checking, driver estimation, and delivery through a backend API to a web frontend (Figure~\ref{fig:arch}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.5cm and 0.45cm, every node/.style={font=\small},
+  block/.style={draw,rounded corners,align=center,minimum width=2.2cm,minimum height=0.95cm,fill=blue!6},
+  data/.style={draw,rounded corners,align=center,minimum width=2.2cm,minimum height=0.85cm,fill=orange!10},
+  arr/.style={-{Stealth[length=2mm]},thick}]
+\node[data] (s2) {Sentinel-2 L2A\\(Planetary Computer)};
+\node[block,right=of s2] (prep) {Seasonal composite\\+ 10 channels};
+\node[block,right=of prep] (model) {Attention Siamese\\U-Net (ONNX)};
+\node[block,right=of model] (drv) {Driver\\estimation};
+\node[data,below=0.8cm of model] (hansen) {Hansen GFC\\v1.12};
+\node[data,below=0.8cm of drv] (lulc) {IO 10 m land\\cover};
+\node[block,above=0.9cm of model] (api) {FastAPI backend};
+\node[block,right=1.2cm of api] (ui) {React + Leaflet\\web app};
+\draw[arr] (s2)--(prep); \draw[arr] (prep)--(model); \draw[arr] (model)--(drv);
+\draw[arr] (hansen)--node[left,font=\scriptsize]{accuracy}(model);
+\draw[arr] (lulc)--(drv);
+\draw[arr] (drv.north) |- (api.east);
+\draw[arr] (api)--(ui);
+\end{tikzpicture}
+\caption{High-level architecture of the deployed ForestLens system.}
+\label{fig:arch}
+\end{figure}
+
+\section{Detailed Design}
+\subsection{Data acquisition}
+For a requested location (latitude, longitude), two years and a season, the backend builds a 512$\times$512 pixel grid at 10~m resolution centred on the point, in the Web Mercator projection (EPSG:3857) used by the model's training data. It searches the Sentinel-2 L2A collection on Microsoft Planetary Computer for scenes with less than 30\% cloud cover in the season window and reads only the pixels inside the grid from each scene using a warped virtual raster.
+
+Two seasons are supported:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Summer (June--August):} the training season of the model; used for Europe.
+  \item \textbf{Dry (November of the previous year -- February):} used for Northeast India, where monsoon cloud covers most June--August scenes.
+\end{itemize}
+
+\subsection{Preprocessing}
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Cloud masking:} the Sentinel-2 Scene Classification Layer (SCL) is used to drop no-data, saturated, cloud shadow, medium and high probability cloud, thin cirrus and snow pixels.
+  \item \textbf{Harmonisation:} digital numbers are converted to reflectance by dividing by 10\,000, after removing the 1000 offset added by processing baseline 04.00 and later.
+  \item \textbf{Compositing:} the per-pixel median of up to 14 clear scenes forms one image per date.
+  \item \textbf{Channel construction:} six bands (B2, B3, B4, B8, B11, B12) plus four indices, giving 10 channels per date:
+\end{enumerate}
+\begin{align*}
+\mathrm{NDVI} &= \frac{B8-B4}{B8+B4}, &
+\mathrm{NBR}  &= \frac{B8-B12}{B8+B12}, \\
+\mathrm{NDMI} &= \frac{B8-B11}{B8+B11}, &
+\mathrm{NBR2} &= \frac{B11-B12}{B11+B12}.
+\end{align*}
+Missing values are replaced with zero. No further normalisation is applied, matching the model's training configuration.
+
+\subsection{Model design}
+\subsubsection*{Stage 1: team baseline}
+Two six-band observations are concatenated into a 12-channel tensor and passed to a U-Net-style encoder-decoder with skip connections. A sigmoid output gives a per-pixel change probability (Figure~\ref{fig:unet}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.45cm and 0.55cm, every node/.style={font=\small}, layer/.style={draw,rounded corners,minimum width=1.55cm,minimum height=0.65cm,align=center,fill=green!7}, arr/.style={-{Stealth[length=2mm]},thick}]
+\node[layer] (in) {12-channel\\input};
+\node[layer,right=of in] (e1) {Encoder\\features};
+\node[layer,right=of e1] (e2) {Bottleneck};
+\node[layer,right=of e2] (d1) {Decoder\\+ skip links};
+\node[layer,right=of d1] (out) {Sigmoid\\change mask};
+\draw[arr] (in)--(e1); \draw[arr] (e1)--(e2); \draw[arr] (e2)--(d1); \draw[arr] (d1)--(out);
+\draw[arr] (e1.north) to[bend left=25] node[above,font=\scriptsize]{skip connection} (d1.north);
+\end{tikzpicture}
+\caption{Stage 1: U-Net baseline with early fusion of the two dates.}
+\label{fig:unet}
+\end{figure}
+
+\subsubsection*{Stage 2: deployed pretrained model}
+The deployed model is the Attention Siamese U-Net published by Moriae \cite{moriae2025}, trained on Ukrainian forests with labels from Hansen loss confirmed by an NDVI drop. Each date's 10-channel image passes through an encoder with shared weights; features of the two dates are compared at each scale and decoded with attention-gated skip connections into change logits (Figure~\ref{fig:siamese}). The model was exported to ONNX and runs on a CPU with ONNX Runtime. A threshold of 0.40, chosen by the model's authors on their validation set, converts probabilities into a binary mask. The authors report F1 = 0.845 on their validation split and F1 = 0.770 (precision 0.817, recall 0.727, IoU 0.625) on their test split.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.4cm and 0.5cm, every node/.style={font=\small}, layer/.style={draw,rounded corners,minimum width=1.7cm,minimum height=0.65cm,align=center,fill=green!7}, arr/.style={-{Stealth[length=2mm]},thick}]
+\node[layer] (a) {Date A\\10 ch};
+\node[layer,below=0.7cm of a] (b) {Date B\\10 ch};
+\node[layer,right=of a] (ea) {Encoder};
+\node[layer,right=of b] (eb) {Encoder};
+\node[font=\scriptsize,align=center] at ($(ea)!0.5!(eb)$) {shared\\weights};
+\node[layer,right=1.1cm of $(ea)!0.5!(eb)$] (diff) {Feature\\comparison};
+\node[layer,right=of diff] (dec) {Attention-gated\\decoder};
+\node[layer,right=of dec] (out) {Change\\probability};
+\draw[arr] (a)--(ea); \draw[arr] (b)--(eb);
+\draw[arr] (ea)--(diff); \draw[arr] (eb)--(diff);
+\draw[arr] (diff)--(dec); \draw[arr] (dec)--(out);
+\end{tikzpicture}
+\caption{Stage 2: Attention Siamese U-Net used in the deployed system.}
+\label{fig:siamese}
+\end{figure}
+
+\subsection{Inference and evaluation}
+The 512$\times$512 image is processed in 256$\times$256 tiles with 64 pixels of overlap, and overlapping predictions are blended with a linear ramp weight to avoid seams. Forest at the first date is defined from Hansen tree cover in 2000 ($\geq 30\%$) minus loss before the first date. The outputs are:
+\begin{align*}
+\text{Forest loss (\%)} &= 100 \times \frac{\#\{\text{loss pixels in forest}\}}{\#\{\text{forest pixels}\}},\\
+\text{Area (ha)} &= \#\{\text{pixels}\} \times \frac{(10\,\mathrm{m})^2 \cos^2(\varphi)}{10^4},
+\end{align*}
+where $\varphi$ is the latitude, because EPSG:3857 pixels shrink on the ground by $\cos\varphi$ in each direction.
+
+Accuracy is measured against Hansen loss for the years between the two images. Precision, recall, F1 and IoU are computed from true positives (TP), false positives (FP) and false negatives (FN):
+\[
+P=\frac{TP}{TP+FP},\quad R=\frac{TP}{TP+FN},\quad F1=\frac{2PR}{P+R},\quad IoU=\frac{TP}{TP+FP+FN}.
+\]
+A second score uses only Hansen loss pixels that also show an NDVI drop greater than 0.08 between the two composites, which is the labelling rule the model was trained with. This measures agreement with loss that is still visible in the imagery.
+
+\subsection{Driver estimation}
+Detected loss pixels are grouped into connected patches (8-connectivity, at least 8 pixels). For each patch the system gathers four pieces of evidence and applies the rules in Table~\ref{tab:rules}:
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Land cover after the change:} the dominant class in the Impact Observatory 10~m annual land-cover map \cite{karra2021} for the latest available year.
+  \item \textbf{Burn signal:} the mean $\mathrm{dNBR} = \mathrm{NBR}_{t_1}-\mathrm{NBR}_{t_2}$. A value above 0.27 on a dark after-image indicates a burn scar; a bright after-image indicates a fresh cut with exposed soil.
+  \item \textbf{Shape and size:} patch area and how completely it fills its bounding box (large, rectangular patches suggest plantations).
+  \item \textbf{Region:} whether the patch lies in Northeast India, where shifting cultivation is the dominant documented driver.
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\caption{Rules for the probable driver of a loss patch}
+\label{tab:rules}
+\small
+\begin{tabularx}{\textwidth}{p{0.42\textwidth}X}\toprule
+\textbf{Evidence} & \textbf{Probable driver}\\\midrule
+$\geq$30\% now built area & Settlement / infrastructure expansion\\
+Mostly water or flooded vegetation & River erosion / flooding\\
+Mostly bare ground & Mining, quarrying or landslide\\
+Now cropland, large ($\geq$5 ha) and rectangular & Plantation / commercial clearing\\
+Now cropland or grass/shrub, in Northeast India & Shifting cultivation (jhum), ``with burning'' if burn signal\\
+Now cropland, elsewhere & Agricultural expansion\\
+Now grass/shrub, elsewhere & Clearing to grass/shrub, or fire if burn signal\\
+Still classed as trees, burn signal & Forest fire\\
+Still trees, strong NDVI drop ($>$0.15) & Clear-cut (outside NE India) or recent jhum clearing (NE India)\\
+Still trees, weak change & Degradation / selective logging\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\subsection{Application design}
+The FastAPI backend exposes the endpoints in Table~\ref{tab:api}. Results are cached on disk so that opening an analysed site is instant; re-running with a different threshold recomputes the mask.
+
+\begin{table}[H]
+\centering
+\caption{Backend API}
+\label{tab:api}
+\small
+\begin{tabularx}{\textwidth}{l l X}\toprule
+\textbf{Method} & \textbf{Path} & \textbf{Function}\\\midrule
+GET & \texttt{/api/health} & Model and data status\\
+GET & \texttt{/api/pairs} & List sites with location, bounds, loss and top driver\\
+POST & \texttt{/api/analyze} & Run (or return cached) analysis; optional threshold\\
+POST & \texttt{/api/fetch} & Download a new site for any coordinates, years and season, then analyse it\\
+POST & \texttt{/api/upload} & Analyse a user-supplied pair of 6- or 10-band GeoTIFFs\\
+GET & \texttt{/files/...} & Result images and the loss-mask GeoTIFF\\
+\bottomrule\end{tabularx}
+\end{table}
+
+The React frontend has two views:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Northeast Forest Map:} an Esri satellite base map restricted to Northeast India. Each analysed site is a marker with a coloured glow: red (critical, $\geq$5\% of forest lost), orange (high, 2--5\%) or yellow (moderate, $<$2\%). Clicking a site flies the map to the 5~km tile and overlays the before, after, detected-loss or comparison image at its exact geographic bounds. Loss patches are drawn as circles coloured by probable driver. A side panel shows key figures, a before/after swipe and the driver breakdown. A user can also click any point to analyse a new location.
+  \item \textbf{Change Analysis:} a detailed viewer with swipe, overlay, comparison and probability modes, accuracy against Hansen, a threshold slider, location search and GeoTIFF upload.
+\end{itemize}
+
+%================ CHAPTER 5 ================
+\chapter{Implementation}
+\section{Proposed Methodology}
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Baseline (stage 1):} prepare six-band Sentinel-2 images for a Meghalaya pilot area (2022--2024), align Hansen-derived labels, extract about 200 patches, train a 12-channel U-Net in Colab and evaluate on a held-out split.
+  \item \textbf{Model selection (stage 2):} identify a published, openly licensed, pretrained Sentinel-2 forest change model; download its ONNX weights and validated threshold.
+  \item \textbf{Data pipeline:} implement on-demand composites from Planetary Computer with the same bands, indices, cloud masking and projection the model was trained with; add a dry-season option for Northeast India.
+  \item \textbf{Inference and metrics:} sliding-window inference, area calculation and comparison with Hansen v1.12.
+  \item \textbf{Site selection:} for each Northeast India area, scan Hansen loss for 2020--2023 and centre the tile on the 5~km window with the most loss, so that every demo site contains real recent change.
+  \item \textbf{Driver estimation:} implement the rule-based module using Impact Observatory land cover, dNBR and patch shape.
+  \item \textbf{Application:} build the FastAPI backend and the React map and analysis views; test all endpoints and the user interface.
+\end{enumerate}
+
+\section{Algorithm Used for Implementation}
+\textbf{Algorithm 1: Forest-loss detection for a location}
+\begin{enumerate}[leftmargin=*]
+  \item Input latitude $\varphi$, longitude $\lambda$, years $y_a$, $y_b$, season $s$.
+  \item Build a 512$\times$512, 10~m grid in EPSG:3857 centred on $(\varphi,\lambda)$.
+  \item For each year, search Sentinel-2 L2A scenes in season $s$ with cloud cover $<30\%$; read B2, B3, B4, B8, B11, B12 and SCL onto the grid; mask clouds; harmonise; take the per-pixel median.
+  \item Compute NDVI, NBR, NDMI, NBR2 and stack 10 channels: $I_a$, $I_b$.
+  \item Slide a 256$\times$256 window with stride 192; run the Siamese model; blend overlapping probabilities into $P$.
+  \item Mask $M = (P \geq 0.40) \wedge \text{valid}$.
+  \item Compute loss \%, area and metrics against Hansen; run driver estimation on connected patches of $M$.
+  \item Save PNG previews, overlays, the mask GeoTIFF and a JSON summary.
+\end{enumerate}
+
+\noindent\textbf{Pseudocode:}
+\begin{lstlisting}
+Input: lat, lon, year_a, year_b, season; model f; threshold tau = 0.40
+grid <- target_grid(lat, lon, size=512, res=10m, crs=EPSG:3857)
+for y in (year_a, year_b):
+    scenes <- stac_search("sentinel-2-l2a", grid, season_window(y), cloud < 30)
+    stack  <- [read_bands(s, grid) with SCL cloud mask for s in scenes]
+    I[y]   <- add_indices(median(stack))          # 10 channels
+P <- sliding_window(f, I[year_a], I[year_b], tile=256, overlap=64)
+M <- (P >= tau) and valid
+metrics <- compare(M, hansen_loss(grid, loss_years(season)))
+drivers <- estimate_drivers(M, land_cover(grid), dNBR, patch_shape)
+return M, P, metrics, drivers
+\end{lstlisting}
+
+\section{Project Structure}
+\begin{lstlisting}
+ml/forestlens/      preprocess.py  fetch.py  inference.py  drivers.py
+ml/download_model.py, ml/setup_demo_pairs.py
+backend/app/main.py, backend/requirements.txt, backend/Dockerfile
+frontend/src/pages/NortheastMapPage.tsx, LiveAnalysisPage.tsx
+frontend/src/api/forestlensApi.ts
+\end{lstlisting}
+
+\section{Tools and Technologies Used}
+Python is used for data preparation and inference. pystac-client and the planetary-computer package search and sign Sentinel-2, land-cover and other datasets. Rasterio/GDAL read only the required window of each cloud-hosted image and reproject it to the common grid. NumPy and SciPy perform compositing, index calculation and patch labelling. ONNX Runtime executes the pretrained model on a CPU. FastAPI serves results as JSON and static images. The frontend is written in React with TypeScript, built with Vite, styled with Tailwind CSS and uses Leaflet for the map. GitHub is used for version control.
+
+\section{Testing}
+\begin{table}[H]
+\centering
+\caption{Testing summary}
+\small
+\begin{tabularx}{\textwidth}{p{0.24\textwidth}X p{0.13\textwidth}}\toprule
+\textbf{Test} & \textbf{Check performed} & \textbf{Result}\\\midrule
+Raster grid & Before/after images, Hansen layers and land cover share the same 512$\times$512 grid and CRS. & Pass\\
+Hansen reading & Value 0 is treated as data, not no-data, so the forest mask is correct. & Pass (bug fixed)\\
+Channel stack & Each date produces 10 channels in the model's order; DN inputs are auto-scaled. & Pass\\
+Inference & All 14 sites produce a probability map without seams. & Pass\\
+Metrics & Ukraine F1 (0.80) is consistent with the authors' test F1 (0.77). & Pass\\
+API health, list & Correct site ordering and fields. & Pass\\
+API analyze & Cached result, threshold re-run, error codes 404/400/422. & Pass\\
+API fetch & New summer and dry-season sites downloaded and analysed. & Pass\\
+API upload & 6- and 10-band GeoTIFFs accepted; non-GeoTIFF rejected. & Pass\\
+Map view & Markers, zoom-in overlay alignment with the base map, layer switching, driver panel. & Pass\\
+Build & TypeScript type-check and production build. & Pass\\
+\bottomrule\end{tabularx}
+\end{table}
+
+%================ CHAPTER 6 ================
+\chapter{Result and Discussion}
+\section{Stage 1: Team Baseline}
+\begin{table}[H]
+\centering
+\caption{Summary of the baseline pilot data}
+\begin{tabularx}{\textwidth}{p{0.36\textwidth}X}\toprule
+\textbf{Parameter} & \textbf{Recorded value}\\\midrule
+Pilot region & Selected area in Meghalaya, India\\
+Study period & 2022--2024\\
+Image source & Sentinel-2 multispectral imagery\\
+Input bands & 6 bands per observation\\
+Raster dimensions & Approximately 1007 $\times$ 1012 pixels\\
+Pixel size / CRS & 10 m / EPSG:32646\\
+Model input & 12 channels (two six-band observations)\\
+Patches & Approximately 200\\
+Reference labels & Hansen Global Forest Change-derived proxy masks\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Baseline U-Net performance on its test split}
+\label{tab:baseline}
+\begin{tabular}{lc}\toprule
+\textbf{Metric} & \textbf{Value}\\\midrule
+Precision & 30.64\%\\
+Recall & 63.26\%\\
+F1-score & 41.28\%\\
+IoU & 26.01\%\\
+\bottomrule\end{tabular}
+\end{table}
+
+The baseline detects a large share of labelled change (recall 63\%) but also marks many unchanged pixels (precision 31\%). With only about 200 patches from one area, the model could not learn a reliable distinction between real loss and seasonal or illumination differences. This motivated the use of a model pretrained on a much larger dataset in stage 2.
+
+\section{Stage 2: Deployed System}
+\subsection{Experimental setup}
+All sites cover 512$\times$512 pixels (about 26~km$^2$) and compare 2020 with 2024. European sites use June--August composites and Hansen loss for 2021--2024. Northeast India sites use November--February composites (Nov 2019--Feb 2020 versus Nov 2023--Feb 2024) and Hansen loss for 2020--2023 \cite{hansengfc}. The threshold is 0.40 for all sites.
+
+\subsection{Results in the model's validated regions}
+\begin{table}[H]
+\centering
+\caption{Results outside India (June--August, 2020$\rightarrow$2024)}
+\label{tab:europe}
+\small
+\begin{tabular}{lccccccc}\toprule
+\textbf{Site} & \textbf{Loss \%} & \textbf{Area (ha)} & \textbf{P} & \textbf{R} & \textbf{F1} & \textbf{IoU} & \textbf{F1 (visible)}\\\midrule
+Polissia, Ukraine & 8.28 & 46.2 & 0.81 & 0.79 & 0.80 & 0.67 & 0.74\\
+Harz, Germany & 10.40 & 34.8 & 0.76 & 0.36 & 0.49 & 0.32 & 0.67\\
+Ljusdal, Sweden & 2.37 & 6.2 & 0.80 & 0.41 & 0.54 & 0.37 & 0.63\\
+Novo Progresso, Brazil$^\dagger$ & 0.10 & 2.0 & 0.11 & 0.01 & 0.02 & 0.01 & 0.03\\
+\bottomrule\end{tabular}\\[2pt]
+{\footnotesize $^\dagger$Outside the model's training and validation regions. ``F1 (visible)'' uses only Hansen loss with an NDVI drop.}
+\end{table}
+
+On the Ukrainian site the measured F1 of 0.80 agrees with the authors' reported test F1 of 0.77, which confirms that the reimplemented data pipeline reproduces the model's expected input. In Germany and Sweden precision stays high and recall drops, because Hansen includes loss that is not clearly visible in summer composites (bark-beetle dieback and thinning). The model fails in the Brazilian Amazon, which is very different from its training data.
+
+\subsection{Results in Northeast India}
+\begin{table}[H]
+\centering
+\caption{Results in Northeast India (dry season, 2020$\rightarrow$2024)}
+\label{tab:ne}
+\small
+\begin{tabular}{lccccccc}\toprule
+\textbf{Site} & \textbf{Loss \%} & \textbf{Area (ha)} & \textbf{P} & \textbf{R} & \textbf{F1} & \textbf{IoU} & \textbf{F1 (visible)}\\\midrule
+West Jaintia Hills, Meghalaya & 8.45 & 154.8 & 0.59 & 0.41 & 0.48 & 0.32 & 0.54\\
+Garo Hills, Meghalaya & 8.18 & 106.9 & 0.62 & 0.30 & 0.41 & 0.25 & 0.58\\
+Churachandpur, Manipur & 3.94 & 59.0 & 0.63 & 0.21 & 0.31 & 0.19 & 0.47\\
+Dima Hasao, Assam & 3.35 & 49.2 & 0.63 & 0.12 & 0.20 & 0.11 & 0.48\\
+Dampa--Lushai, Mizoram & 3.15 & 60.4 & 0.85 & 0.21 & 0.33 & 0.20 & 0.63\\
+Lower Subansiri, Arunachal & 2.44 & 42.5 & 0.76 & 0.26 & 0.38 & 0.24 & 0.52\\
+Mon, Nagaland & 2.11 & 33.9 & 0.66 & 0.10 & 0.17 & 0.09 & 0.39\\
+Dihing Patkai, Assam & 1.97 & 36.4 & 0.72 & 0.32 & 0.44 & 0.28 & 0.65\\
+Kaziranga--Karbi, Assam & 1.29 & 19.6 & 0.64 & 0.07 & 0.12 & 0.07 & 0.50\\
+Dhalai, Tripura & 0.49 & 7.6 & 0.58 & 0.02 & 0.03 & 0.02 & 0.26\\
+\bottomrule\end{tabular}
+\end{table}
+
+The model is untested in Northeast India and in the dry season, yet its precision remains between 0.58 and 0.85: when it marks forest loss, the loss is usually real. Recall is low (0.02--0.41). Visual inspection (Figure~\ref{fig:garo}) shows that the detected patches are fresh clearings, while most missed Hansen loss consists of jhum plots that were cleared in 2020--2022 and had grown back to dense secondary vegetation by early 2024. Such plots no longer look cleared in the ``after'' image, so a two-date comparison cannot see them. When the comparison is restricted to loss that is still visible (NDVI-confirmed), F1 rises to 0.26--0.65. Sites with mainly older or very small clearings (Tripura, Nagaland, Kaziranga--Karbi) have the lowest scores.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{garo_before.png}\caption{Before (2019--20)}\end{subfigure}\hfill
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{garo_after.png}\caption{After (2023--24)}\end{subfigure}\hfill
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{garo_overlay.png}\caption{Detected loss}\end{subfigure}
+\caption{Garo Hills, Meghalaya: dry-season Sentinel-2 composites and the model's detected forest loss (red).}
+\label{fig:garo}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.45\textwidth}\includegraphics[width=\linewidth]{garo_comparison.png}\caption{Garo Hills}\end{subfigure}\hfill
+\begin{subfigure}{0.45\textwidth}\includegraphics[width=\linewidth]{ukraine_comparison.png}\caption{Polissia, Ukraine}\end{subfigure}
+\caption{Comparison with Hansen loss. Red: detected and in Hansen; orange: detected only; cyan: Hansen only (missed).}
+\label{fig:compare}
+\end{figure}
+
+\subsection{Probable drivers}
+\begin{table}[H]
+\centering
+\caption{Estimated drivers of detected loss (share of detected loss area)}
+\label{tab:drivers}
+\small
+\begin{tabularx}{\textwidth}{p{0.33\textwidth}X}\toprule
+\textbf{Site} & \textbf{Probable drivers}\\\midrule
+Garo Hills, Meghalaya & Shifting cultivation 74.6\%, forest fire 17.6\%, degradation 7.7\%\\
+West Jaintia Hills, Meghalaya & Degradation 68.5\%, shifting cultivation 29.6\%, fire 1.9\%\\
+Dima Hasao, Assam & Shifting cultivation 75.5\%, degradation 18.6\%, infrastructure 5.8\%\\
+Dampa--Lushai, Mizoram & Shifting cultivation 80.7\%, degradation 19.3\%\\
+Churachandpur, Manipur & Shifting cultivation 99.6\%, degradation 0.4\%\\
+Lower Subansiri, Arunachal & Shifting cultivation 66.9\%, degradation 26.0\%, fire 7.0\%\\
+Mon, Nagaland & Shifting cultivation 96.4\%, degradation 3.6\%\\
+Dihing Patkai, Assam & Shifting cultivation 93.9\%, degradation 6.1\%\\
+Kaziranga--Karbi, Assam & Shifting cultivation 64.3\%, degradation 35.7\%\\
+Dhalai, Tripura & Degradation 68.2\%, shifting cultivation 31.8\%\\\midrule
+Polissia, Ukraine & Clear-cut 59.3\%, degradation 33.5\%, clearing to grass/shrub 7.2\%\\
+Ljusdal, Sweden & Clear-cut 64.6\%, degradation 32.3\%, infrastructure 3.1\%\\
+Harz, Germany & Clearing to grass/shrub 92.4\%, degradation 7.6\%\\
+\bottomrule\end{tabularx}
+\end{table}
+
+In Northeast India the module attributes most detected loss to shifting cultivation, which is consistent with the region's documented land-use pattern. In Sweden and Ukraine it identifies clear-cut forestry, and in the Harz mountains it finds conversion to grass and shrub, which matches large-scale spruce dieback followed by salvage felling. These plausible patterns support the rules, but no field verification was done, so the labels are \emph{probable} drivers. The land-cover map ends in 2023, so very recent clearings may still be classed as trees and labelled as degradation.
+
+\subsection{Web application}
+Figure~\ref{fig:ui} shows the Northeast Forest Map. The overview shows each analysed site with a risk colour; zooming in overlays the detected loss directly on the satellite base map, colours each loss patch by probable driver and opens a panel with the before/after swipe and driver breakdown.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{\textwidth}\centering\includegraphics[width=0.92\linewidth]{ui_map_overview.jpg}\caption{Overview: analysed sites coloured by forest-loss risk}\end{subfigure}\\[6pt]
+\begin{subfigure}{\textwidth}\centering\includegraphics[width=0.92\linewidth]{ui_map_zoom.jpg}\caption{Zoomed in on Garo Hills: detected loss overlay, driver patches and site panel}\end{subfigure}
+\caption{ForestLens Northeast Forest Map.}
+\label{fig:ui}
+\end{figure}
+
+\section{Discussion}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Pretrained versus self-trained:} the pretrained model trained on a large Ukrainian dataset gives far higher precision in Northeast India (0.58--0.85) than the team's baseline trained on 200 local patches (0.31), even though it was never trained there.
+  \item \textbf{Season choice matters:} dry-season composites make Northeast India usable despite monsoon cloud, but they differ from the model's summer training data, which is one reason for lower recall.
+  \item \textbf{Reference data limitations:} Hansen is a 30~m annual product and counts any stand-replacing disturbance as loss, including jhum plots that regrow. Its loss is therefore not the same as ``loss visible in two images'', and low recall partly reflects this mismatch.
+  \item \textbf{Driver estimates:} rules based on what the land became are transparent and explainable, but they depend on the accuracy and timing of the land-cover map and have not been validated on the ground.
+  \item \textbf{Scale:} each site covers about 26~km$^2$; the results do not estimate total forest loss in any state.
+\end{itemize}
+
+%================ CHAPTER 7 ================
+\chapter{Conclusion and Future Work}
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+ForestLens is a working prototype for AI-assisted forest-change monitoring with a focus on Northeast India. The team first trained a 12-channel U-Net baseline on a Meghalaya pilot (F1 41.28\%, IoU 26.01\%), which showed that a small local dataset was not enough for reliable results. The deployed system therefore integrates a published pretrained Attention Siamese U-Net into a complete pipeline: automatic cloud-masked Sentinel-2 composites for any location and season, sliding-window inference, accuracy against Hansen Global Forest Change, rule-based estimation of probable drivers, and a FastAPI and React application with an interactive Northeast India risk map.
+
+The model reproduces its reported accuracy in its home region (F1 0.80 in Ukraine). In ten Northeast India sites it is precise (0.58--0.85) but has low recall, mainly because shifting-cultivation clearings regrow within a few years. The driver module attributes most detected loss in the region to shifting cultivation. ForestLens should be viewed as a research and demonstration prototype for preliminary screening, not as a production monitoring service or an official forest inventory.
+
+\section{Future Work}
+\begin{enumerate}[leftmargin=*]
+  \item Fine-tune the pretrained model on Northeast Indian dry-season imagery with locally checked labels (transfer learning).
+  \item Use annual or multi-date time series instead of two dates, so that short-lived jhum clearings are captured before they regrow.
+  \item Add Sentinel-1 radar imagery, which sees through monsoon cloud, for wet-season monitoring.
+  \item Validate the driver estimates with field visits, forest department records or high-resolution imagery, and train a driver classifier on the validated set.
+  \item Calibrate the threshold per region and report uncertainty or confidence intervals.
+  \item Extend from 5~km sites to district- or state-wide mapping with scheduled updates and alerts.
+  \item Deploy the backend (Docker) and frontend publicly and add user accounts and report export.
+\end{enumerate}
+
+%================ REFERENCES ================
+\begin{thebibliography}{99}
+\addcontentsline{toc}{chapter}{References}
+\bibitem{drusch2012} M. Drusch et al., ``Sentinel-2: ESA's Optical High-Resolution Mission for GMES Operational Services,'' \emph{Remote Sensing of Environment}, vol. 120, pp. 25--36, 2012. doi: 10.1016/j.rse.2011.11.026.
+\bibitem{gorelick2017} N. Gorelick, M. Hancher, M. Dixon, S. Ilyushchenko, D. Thau, and R. Moore, ``Google Earth Engine: Planetary-scale geospatial analysis for everyone,'' \emph{Remote Sensing of Environment}, vol. 202, pp. 18--27, 2017. doi: 10.1016/j.rse.2017.06.031.
+\bibitem{hansen2013} M. C. Hansen et al., ``High-Resolution Global Maps of 21st-Century Forest Cover Change,'' \emph{Science}, vol. 342, no. 6160, pp. 850--853, 2013. doi: 10.1126/science.1244693.
+\bibitem{rouse1974} J. W. Rouse, R. H. Haas, J. A. Schell, and D. W. Deering, ``Monitoring the Vernal Advancement and Retrogradation (Green Wave Effect) of Natural Vegetation,'' NASA/GSFC Type III Final Report, 1974.
+\bibitem{tucker1979} C. J. Tucker, ``Red and photographic infrared linear combinations for monitoring vegetation,'' \emph{Remote Sensing of Environment}, vol. 8, no. 2, pp. 127--150, 1979. doi: 10.1016/0034-4257(79)90013-0.
+\bibitem{ronneberger2015} O. Ronneberger, P. Fischer, and T. Brox, ``U-Net: Convolutional Networks for Biomedical Image Segmentation,'' in \emph{MICCAI}, 2015, pp. 234--241. doi: 10.1007/978-3-319-24574-4\_28.
+\bibitem{oktay2018} O. Oktay et al., ``Attention U-Net: Learning Where to Look for the Pancreas,'' arXiv:1804.03999, 2018.
+\bibitem{tewkesbury2015} A. P. Tewkesbury, A. J. Comber, N. J. Tate, A. Lamb, and P. F. Fisher, ``A critical synthesis of remotely sensed optical image change detection techniques,'' \emph{Remote Sensing of Environment}, vol. 160, pp. 1--14, 2015.
+\bibitem{you2020} Y. You, J. Cao, and W. Zhou, ``A Survey of Change Detection Methods Based on Remote Sensing Images for Multi-Source and Multi-Objective Scenarios,'' \emph{Remote Sensing}, vol. 12, no. 15, 2460, 2020. doi: 10.3390/rs12152460.
+\bibitem{yang2021} L. Yang, Y. Chen, S. Song, F. Li, and G. Huang, ``Deep Siamese Networks Based Change Detection with Remote Sensing Images,'' \emph{Remote Sensing}, vol. 13, no. 17, 3394, 2021. doi: 10.3390/rs13173394.
+\bibitem{afaq2021} Y. Afaq and A. Manocha, ``Analysis on change detection techniques for remote sensing applications: A review,'' \emph{Ecological Informatics}, vol. 63, 101310, 2021. doi: 10.1016/j.ecoinf.2021.101310.
+\bibitem{john2022} D. John and C. Zhang, ``An attention-based U-Net for detecting deforestation within satellite sensor imagery,'' \emph{International Journal of Applied Earth Observation and Geoinformation}, vol. 107, 102685, 2022. doi: 10.1016/j.jag.2022.102685.
+\bibitem{kalinaki2023} K. Kalinaki, O. A. Malik, and D. T. C. Lai, ``FCD-AttResU-Net: An improved forest change detection in Sentinel-2 satellite images using attention residual U-Net,'' \emph{International Journal of Applied Earth Observation and Geoinformation}, vol. 122, 103453, 2023. doi: 10.1016/j.jag.2023.103453.
+\bibitem{hunan2023} ``Dynamic Detection of Forest Change in Hunan Province Based on Sentinel-2 Images and Deep Learning,'' \emph{Remote Sensing}, vol. 15, no. 3, 628, 2023.
+\bibitem{andresini2023} G. Andresini, A. Appice, D. Ienco, and D. Malerba, ``SENECA: Change detection in optical imagery using Siamese networks with Active-Transfer Learning,'' \emph{Expert Systems with Applications}, vol. 224, 119123, 2023. doi: 10.1016/j.eswa.2022.119123.
+\bibitem{dlreview2024} ``Developments in deep learning for change detection in remote sensing: A review,'' \emph{Transactions in GIS}, vol. 28, no. 2, pp. 223--257, 2024. doi: 10.1111/tgis.13133.
+\bibitem{hewarathna2024} A. I. Hewarathna et al., ``Change Detection for Forest Ecosystems Using Remote Sensing Images with Siamese Attention U-Net,'' \emph{Technologies}, vol. 12, no. 9, 160, 2024. doi: 10.3390/technologies12090160.
+\bibitem{vi2022} ``Optical vegetation indices for monitoring terrestrial ecosystems globally,'' \emph{Nature Reviews Earth \& Environment}, vol. 3, pp. 477--493, 2022. doi: 10.1038/s43017-022-00298-5.
+\bibitem{karra2021} K. Karra, C. Kontgis, Z. Statman-Weil, J. C. Mazzariello, M. Mathis, and S. P. Brumby, ``Global land use/land cover with Sentinel-2 and deep learning,'' in \emph{Proc. IEEE IGARSS}, 2021, pp. 4704--4707. doi: 10.1109/IGARSS47720.2021.9553499.
+\bibitem{keybenson2006} C. H. Key and N. C. Benson, ``Landscape Assessment (LA): Sampling and analysis methods,'' in \emph{FIREMON: Fire Effects Monitoring and Inventory System}, USDA Forest Service, Gen. Tech. Rep. RMRS-GTR-164-CD, 2006.
+\bibitem{tinyforestcd} C. Lei, E. Yan, K. Li, D. Mo, and J. Jiang, ``TinyForestCD: A Lightweight Approach for Enhanced Detection of Forest Changes in Sentinel-2 Imagery,'' \emph{IEEE Transactions on Geoscience and Remote Sensing}, 2026. doi: 10.1109/TGRS.2025.3647674.
+\bibitem{moriae2025} Moriae, ``Satellite forest change detection: Attention Siamese U-Net (ONNX) trained on Ukrainian forests,'' model and code. Available: \url{https://huggingface.co/Moriae/ukraine-forest-change-detection} and \url{https://github.com/Moriae1337/satellite-forest-change-detection}. Accessed: 9 Dec. 2026.
+\bibitem{planetarycomputer} Microsoft, ``Planetary Computer: Sentinel-2 Level-2A and Impact Observatory annual land use/land cover (v02) collections,'' STAC API. Available: \url{https://planetarycomputer.microsoft.com}. Accessed: 9 Dec. 2026.
+\bibitem{hansengfc} University of Maryland and Google, ``Global Forest Change 2000--2024, version 1.12.'' Available: \url{https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/download.html}. Accessed: 9 Dec. 2026.
+\end{thebibliography}
+
+%================ APPENDIX ================
+\appendix
+\chapter{Similarity Report and AI-Generated Report}
+Attach the institution-required similarity report and AI-generated-content report in this appendix, if applicable. The team must generate these reports using the tools and procedure specified by the department.
+
+\end{document}
